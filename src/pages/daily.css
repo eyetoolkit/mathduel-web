@@ -6,8 +6,8 @@
   --ink: #1E1B39; --mute: #5B6079; --line: #E3E6F0; --line2: #C7CBEE;
   --white: #FFFFFF; --indigo: var(--indigo-deep); --paper: #F4F5F9;
   --good: #15803D;
-  --ui: 'Space Grotesk', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-  --disp: 'Sora', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --ui: var(--font-sans);   /* UI v2：正文 Sora */
+  --disp: var(--font-display); /* UI v2：标题 Space Grotesk */
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }

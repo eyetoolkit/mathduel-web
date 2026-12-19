@@ -1,12 +1,12 @@
 /* Coin Shop（/shop/）—— 复用 Me Hub 骨架变量，页面级样式独立（与 me.css 同 token 体系） */
 @import './brand-tokens.css';
 :root {
-  --ink: #10142A; --indigo: var(--indigo-deep);
-  --paper: #F6F5EF; --card: #FFFFFF; --line: #E3E7F0; --muted: #6B7290;
+  --ink: #1E1B39; --indigo: var(--indigo-deep);
+  --paper: #F4F5F9; --card: #FFFFFF; --line: #E3E6F0; --muted: #5B6079;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body.shop-hub {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   background: var(--paper); color: var(--ink); min-height: 100vh;
   display: flex; flex-direction: column;
 }
@@ -85,14 +85,14 @@ body.shop-hub {
 }
 /* ── 暗色模式（与 me.css 暗色 token 一致）── */
 html[data-theme='dark'] body.shop-hub {
-  --ink: #E8EAF6; --paper: #14162B; --card: #1C1F3A; --line: #2C2F55; --muted: #9AA1B9;
+  --ink: #E8EAF4; --paper: #12131F; --card: #1A1B2E; --line: #2D2E48; --muted: #9AA0BC;
   background: var(--paper); color: var(--ink);
 }
-html[data-theme='dark'] body.shop-hub .dh-coins { background: #1C1F3A; border-color: #2C2F55; }
-html[data-theme='dark'] body.shop-hub .mj-card { background: #1C1F3A; }
-html[data-theme='dark'] body.shop-hub .sh-item { background: #1C1F3A; }
-html[data-theme='dark'] body.shop-hub .sh-act { background: #14162B; border-color: #2C2F55; }
+html[data-theme='dark'] body.shop-hub .dh-coins { background: #1A1B2E; border-color: #2D2E48; }
+html[data-theme='dark'] body.shop-hub .mj-card { background: #1A1B2E; }
+html[data-theme='dark'] body.shop-hub .sh-item { background: #1A1B2E; }
+html[data-theme='dark'] body.shop-hub .sh-act { background: #12131F; border-color: #2D2E48; }
 html[data-theme='dark'] body.shop-hub .sh-act.is-free, html[data-theme='dark'] body.shop-hub .sh-item.owned .sh-act:not(.is-active) { background: transparent; }
 html[data-theme='dark'] body.shop-hub .shop-offline { background: #2A2418; border-color: #4A3E20; }
-html[data-theme='dark'] body.shop-hub .mj-privacy { background: #1C1F3A; }
+html[data-theme='dark'] body.shop-hub .mj-privacy { background: #1A1B2E; }
 html[data-theme='dark'] body.shop-hub .sh-act.is-active { background: var(--indigo); }

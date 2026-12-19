@@ -1,12 +1,12 @@
 /* My Journey（/me/）—— 复用 Daily Hub 的骨架变量，页面级样式独立 */
 @import './brand-tokens.css';
 :root {
-  --ink: #10142A; --indigo: var(--indigo-deep);
-  --paper: #F6F5EF; --card: #FFFFFF; --line: #E3E7F0; --muted: #6B7290;
+  --ink: #1E1B39; --indigo: var(--indigo-deep);
+  --paper: #F4F5F9; --card: #FFFFFF; --line: #E3E6F0; --muted: #5B6079;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body.mehub {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   background: var(--paper); color: var(--ink); min-height: 100vh;
   display: flex; flex-direction: column;
 }
@@ -53,7 +53,7 @@ body.mehub {
 .mj-gname { font-weight: 800; min-width: 130px; }
 .mj-gmodes { display: flex; gap: 5px; flex-wrap: wrap; flex: 1; }
 .mj-mode { font-size: .68rem; font-weight: 700; background: #EEF0FB; color: var(--indigo); border-radius: 99px; padding: 3px 9px; }
-.mj-never { font-size: .72rem; color: #9AA1B9; font-style: italic; }
+.mj-never { font-size: .72rem; color: #8A90A8; font-style: italic; }
 .mj-gtoday { font-size: .74rem; }
 .mj-gtoday .ok { color: #0E9F6E; }
 /* 徽章 */
@@ -95,13 +95,13 @@ body.mehub {
   .mj-gname { min-width: 100%; }
 }
 html[data-theme='dark'] body.mehub {
-  --ink: #E8EAF6; --paper: #14162B; --card: #1C1F3A; --line: #2C2F55; --muted: #9AA1B9;
+  --ink: #E8EAF4; --paper: #12131F; --card: #1A1B2E; --line: #2D2E48; --muted: #9AA0BC;
   background: var(--paper); color: var(--ink);
 }
-html[data-theme='dark'] body.mehub .mj-cal .l0 { background: #232747; }
-html[data-theme='dark'] body.mehub .mj-mode { background: #232747; color: #A5B4FC; }
-html[data-theme='dark'] body.mehub .mj-privacy { background: #1C1F3A; }
+html[data-theme='dark'] body.mehub .mj-cal .l0 { background: #222336; }
+html[data-theme='dark'] body.mehub .mj-mode { background: #222336; color: #A5B4FC; }
+html[data-theme='dark'] body.mehub .mj-privacy { background: #1A1B2E; }
 /* 金币钱包区（暗色） */
 html[data-theme='dark'] body.mehub .mj-coins-balance .num { color: var(--amber); }
-html[data-theme='dark'] body.mehub .mj-coinrow { background: #1C1F3A; }
+html[data-theme='dark'] body.mehub .mj-coinrow { background: #1A1B2E; }
 html[data-theme='dark'] body.mehub .mj-cr-src { color: var(--ink); }

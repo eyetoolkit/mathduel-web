@@ -11,21 +11,23 @@
 <meta name="description" content="Enter a NumeriDuel room code to join your class game — no account needed." />
 <meta name="robots" content="noindex" />
 <style>
-  :root { --ink:#10142A; --indigo:#3730A3; --amber:#F59E0B; --paper:#F6F5EF; --line:#E3E7F0; --err:#DC2626; }
+  @font-face { font-family:'Sora'; font-weight:400 800; font-display:swap; src:url('/fonts/sora-latin.woff2') format('woff2'); }
+  @font-face { font-family:'Space Grotesk'; font-weight:400 700; font-display:swap; src:url('/fonts/space-grotesk-latin.woff2') format('woff2'); }
+  :root { --ink:#1E1B39; --indigo:#4338CA; --amber:#F59E0B; --paper:#F4F5F9; --line:#E3E6F0; --muted:#5B6079; --err:#DC2626; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body {
-    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: 'Sora', 'Space Grotesk', system-ui, -apple-system, sans-serif;
     background: var(--paper); color: var(--ink); min-height:100vh;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     padding: 24px 18px;
   }
   .card {
     width:min(420px, 94vw); background:#fff; border:1px solid var(--line); border-radius:18px;
-    padding: 28px 24px; box-shadow: 0 10px 40px rgba(16,20,42,.08); text-align:center;
+    padding: 28px 24px; box-shadow: 0 10px 40px rgba(30,27,57,.08); text-align:center;
   }
   .brand { font-size:1.35rem; font-weight:800; margin-bottom:4px; }
   .brand b { color:var(--indigo); } .brand i { font-style:normal; color:var(--amber); }
-  .sub { color:#6B7290; font-size:.85rem; margin-bottom:22px; }
+  .sub { color:var(--muted); font-size:.85rem; margin-bottom:22px; }
   #codeInput {
     width:100%; text-align:center; font-family: ui-monospace, Consolas, monospace;
     font-size:2rem; font-weight:800; letter-spacing:.35em; text-transform:uppercase;

@@ -3,15 +3,27 @@
  * ------------------------------------------------------------
  * 收敛此前四页各自重复声明的 --indigo / --amber，避免分叉漂移。
  *
- * 决策（2026-10-28 审计 P3 收敛）：
- *   - --indigo-deep = #3730A3 是有意的两级「深靛蓝」，刻意区别于
- *     tokens.css 的 --indigo 别名（= var(--brand) = #4F46E5 亮靛蓝），
- *     二者并存为主动设计，不可合并。
- *   - --amber = #F59E0B 与 tokens.css 同值，此处为四页权威来源。
- *   - 本文件只定义品牌色，不引入 --ink / --paper 等中性令牌，
- *     故四页 @import 它不会推翻各自继承的全局深色主题。
+ * 2026-12-19 UI v2：对齐 memoryduel v2（靛蓝冷纸 + Sora 正文）
+ *   - --indigo-deep 改为 #4338CA：与 memoryduel v2 主按钮/白字压色同值
+ *     （白字对比度 6.29:1），原 #3730A3 保留为 --indigo-deepest（= --brand-800）。
+ *   - --amber = #F59E0B 与 tokens.css 同值，仍为四页强调色权威来源。
+ *   - 本文件附带 Sora / Space Grotesk 自托管 @font-face，供四页正文/标题取用。
+ *   - 不引入中性令牌（--ink / --paper 由各页自己声明，避免覆盖深色主题）。
  * ═══════════════════════════════════════════════════════════════ */
+/* ── 自托管字体（UI v2）：Sora 正文 + Space Grotesk 标题（均同源 /fonts/，CSP font-src 'self'）── */
+@font-face {
+  font-family: 'Sora'; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url('/fonts/sora-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+}
+
 :root {
-  --indigo-deep: #3730A3;
+  --indigo-deep: #4338CA;   /* UI v2：白字压 #4338CA = 6.29:1；原 #3730A3 仍作 --brand-800 深阶 */
+  --indigo-deepest: #3730A3;
   --amber: #F59E0B;
+  --font-sans: 'Sora', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display: 'Space Grotesk', 'Sora', system-ui, sans-serif;
 }

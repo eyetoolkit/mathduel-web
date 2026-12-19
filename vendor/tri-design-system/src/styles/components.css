@@ -5,30 +5,42 @@
    ============================================================ */
 
 /* ===================== 按钮 ===================== */
+/* 2026-12-19 UI v2：几何取 --r-btn(11px)，主按钮 = 靛蓝实底 + 立体底边（与 memoryduel md-skin 同参） */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
   min-height: var(--tap); padding: 0 var(--s-5);
-  border-radius: var(--r); border: 1px solid var(--border);
+  border-radius: var(--r-btn); border: 1px solid var(--border);
   background: var(--surface); color: var(--text);
-  font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600;
+  font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700;
   transition: transform var(--dur-fast) var(--ease-out),
               box-shadow var(--dur-base) var(--ease-out),
-              background var(--dur-base) var(--ease-out),
-              border-color var(--dur-base) var(--ease-out);
+              background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
 }
-.btn:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow); }
-.btn:active { transform: translateY(0) scale(0.98); }
+.btn:hover { transform: translateY(-1px); border-color: var(--border-strong); box-shadow: var(--e-2); }
+.btn:active { transform: translateY(var(--press-y)) scale(0.99); }
 .btn[disabled], .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
 .btn-primary {
-  background: linear-gradient(140deg, var(--brand-600), var(--brand-700));
+  background: var(--brand-700);
   color: var(--on-brand); border-color: transparent;
-  box-shadow: 0 8px 22px var(--brand-ring);
+  box-shadow: 0 3px 0 var(--brand-800), 0 8px 20px rgba(79, 70, 229, .20);
 }
-.btn-primary:hover { box-shadow: 0 14px 32px var(--brand-ring); }
+.btn-primary:hover {
+  background: var(--brand-800);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--brand-900), 0 12px 26px rgba(79, 70, 229, .26);
+}
+.btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--brand-800); }
+.btn-primary[disabled], .btn-primary:disabled { box-shadow: none; transform: none; background: var(--brand-700); }
 
-.btn-ghost { background: transparent; }
-.btn-ghost:hover { background: var(--brand-subtle); border-color: var(--brand-200); }
+.btn-outline {
+  background: var(--surface); border-color: var(--border-strong); color: var(--brand-700);
+}
+.btn-outline:hover { border-color: var(--brand-600); background: var(--brand-50); color: var(--brand-700); }
+
+.btn-ghost { background: var(--brand-50); border-color: transparent; color: var(--brand-700); }
+.btn-ghost:hover { background: var(--brand-100); border-color: transparent; color: var(--brand-800); }
 
 .btn-danger { border-color: var(--danger); color: var(--danger-strong); background: transparent; }
 .btn-danger:hover { background: var(--danger-l); }
@@ -36,6 +48,14 @@
 .btn-lg { min-height: 56px; padding: 0 var(--s-8); font-size: 1.05rem; border-radius: var(--r-lg); }
 .btn-sm { min-height: 40px; padding: 0 var(--s-4); font-size: 0.875rem; }
 .btn-block { width: 100%; }
+
+/* 暗色层：按钮底边下沉色与 surface 反色对齐 */
+html[data-theme="dark"] .btn-primary { background: var(--brand-600); box-shadow: 0 3px 0 #312E81, 0 8px 20px rgba(0, 0, 0, .35); }
+html[data-theme="dark"] .btn-primary:hover { background: var(--brand-700); box-shadow: 0 4px 0 #26236B, 0 12px 26px rgba(0, 0, 0, .45); }
+html[data-theme="dark"] .btn-outline { background: var(--surface-raised); color: var(--brand-400); }
+html[data-theme="dark"] .btn-outline:hover { background: var(--brand-900); color: #FFFFFF; }
+html[data-theme="dark"] .btn-ghost { background: rgba(129, 140, 248, .14); color: var(--brand-400); }
+html[data-theme="dark"] .btn-ghost:hover { background: rgba(129, 140, 248, .22); color: #FFFFFF; }
 
 /* 图标按钮：不动用 min-height 时也要守住 44px */
 .icon-btn {
@@ -50,12 +70,12 @@
 /* ===================== 卡片 ===================== */
 .card {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--r-lg); padding: var(--s-6); box-shadow: var(--shadow-sm);
-  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out),
-              border-color var(--dur-base) var(--ease-out);
+  border-radius: var(--r-card); padding: var(--s-6); box-shadow: var(--e-1);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
 }
 .card-interactive { cursor: pointer; }
-.card-interactive:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--brand-200); }
+.card-interactive:hover { transform: translateY(-2px); box-shadow: var(--e-3); border-color: var(--border-strong); }
 .card-flat { box-shadow: none; }
 
 /* ===================== 徽标 / 药丸 ===================== */
