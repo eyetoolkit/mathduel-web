@@ -18,3 +18,8 @@
 /games/sudoku-9x9           /games/sudoku/          301
 /games/sudoku9x9/*          /games/sudoku/:splat    301
 /games/sudoku9x9/           /games/sudoku/          301
+
+# ── 教师端下线（2026-12-19）─────────────────────────────────────────
+# 三站教师控制台同步下线：/teacher/（含 teacher/project/）已从 public 移除，
+# 旧链接 / 搜索引擎收录一律 301 回首页。游戏内教室追踪逻辑保留但无入口。
+/teacher*   /   301

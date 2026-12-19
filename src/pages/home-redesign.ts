@@ -226,15 +226,6 @@ function sidebarHtml(): string {
       'How to play', 'math_home.nav_how')}
   `;
 
-  // 老师端入口：独立分组 + 常驻琥珀高亮，让它在靛蓝导航里自然跳出来
-  const teacherGroup = `
-    <div class="nav-group" data-i18n="math_home.group_teachers">For teachers</div>
-    <a class="nav-item teacher" href="/teacher/">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9L12 5 2 9l10 4 10-4z"/><path d="M6 11v5c0 1 2.7 2.5 6 2.5S18 17 18 16v-5"/></svg>
-      <label style="cursor:inherit" data-i18n="math_home.nav_teacher">Teacher dashboard</label>
-    </a>
-  `;
-
   
   return `
     <div class="sb-top">
@@ -256,7 +247,6 @@ function sidebarHtml(): string {
       ${coinShop}
       ${gamesGroup}
       ${helpGroup}
-      ${teacherGroup}
     </nav>
     <div class="nav-foot">
       <span class="sb-copy">© 2026</span>
@@ -413,7 +403,7 @@ function footerHtml(): string {
         <a class="sf-item" href="https://memoryduel.com"><span class="pip" style="background:#4F46E5"></span><span data-i18n="math_home.f_memory">MemoryDuel — Knowledge Battles</span></a>
       </div>
       <div class="sf-links">
-        <a href="/daily/" data-i18n="math_home.f_daily">Daily &amp; Ranks</a><a href="/me/" data-i18n="math_home.f_me">My Journey</a><a href="/worksheets/" data-i18n="math_home.f_worksheets">Worksheets</a><a href="/teacher/" data-i18n="math_home.f_teachers">For teachers</a><a href="/about/" data-i18n="nav.about">About</a><a href="/contact/" data-i18n="nav.contact">Contact</a><a href="/privacy/" data-i18n="nav.privacy">Privacy</a><a href="/terms/" data-i18n="nav.terms">Terms</a><a href="/" data-i18n="math_home.f_allgames">All games</a>
+        <a href="/daily/" data-i18n="math_home.f_daily">Daily &amp; Ranks</a><a href="/me/" data-i18n="math_home.f_me">My Journey</a><a href="/worksheets/" data-i18n="math_home.f_worksheets">Worksheets</a><a href="/about/" data-i18n="nav.about">About</a><a href="/contact/" data-i18n="nav.contact">Contact</a><a href="/privacy/" data-i18n="nav.privacy">Privacy</a><a href="/terms/" data-i18n="nav.terms">Terms</a><a href="/" data-i18n="math_home.f_allgames">All games</a>
       </div>
       <div class="sf-copy" data-i18n="math_home.f_copy">© 2026 NumeriDuel · Paper-light · Privacy-first · Free to play</div>
     </div>
