@@ -11,13 +11,13 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 test('设计系统令牌（vendor）对齐 memoryduel UI v2：冷纸 / Sora / 半径 / 阴影 / 动效 / 暗色', () => {
   const css = read('vendor/tri-design-system/src/styles/tokens.css');
   for (const token of [
-    '--bg:              #F4F5F9;',
-    '--bg-subtle:       #F1F2FA;',
-    '--border:          #E3E6F0;',
-    '--border-strong:   #C7CBEE;',
-    '--text-strong:     #15132E;',
-    '--text:            #1E1B39;',
-    '--text-muted:      #5B6079;',
+    '--bg:             #F4F5F9;',
+    '--bg-subtle:      #F1F2FA;',
+    '--border:         #E3E6F0;',
+    '--border-strong:  #C7CBEE;',
+    '--text-strong:    #15132E;',
+    '--text:           #1E1B39;',
+    '--text-muted:     #5B6079;',
     '--r-btn: 11px; --r-card: 18px;',
     '--e-1: 0 1px 2px rgba(30, 27, 57, 0.05);',
     '--dur-fast: 140ms; --dur-base: 240ms; --dur-slow: 360ms; --dur-slower: 520ms;',
@@ -30,7 +30,7 @@ test('设计系统令牌（vendor）对齐 memoryduel UI v2：冷纸 / Sora / �
     '--brand-50:  #1D1F45;',
     '--brand-text: #A5B4FC;',
     // 正文 Sora / 标题 Space Grotesk
-    "--font-sans: 'Sora', 'Space Grotesk',",
+    "--font-sans:    'Sora', 'Space Grotesk',",
     "--font-display: 'Space Grotesk', 'Sora',",
   ]) {
     assert.ok(css.includes(token), `vendor tokens.css 缺少: ${token}`);
@@ -63,11 +63,13 @@ test('设计系统组件层 components.css：立体主按钮 / 次按钮 / 卡�
 
 test('四页纸感皮肤（daily/me/shop/worksheets）：冷纸调色板 + Sora 字体 + 暗色 v2', () => {
   const brand = read('src/pages/brand-tokens.css');
-  assert.ok(brand.includes('@font-face'), 'brand-tokens.css 需自托管 Sora / Space Grotesk');
-  assert.ok(brand.includes("src: url('/fonts/sora-latin.woff2') format('woff2');"));
-  assert.ok(brand.includes("src: url('/fonts/space-grotesk-latin.woff2') format('woff2');"));
-  assert.ok(brand.includes('--indigo-deep: #4338CA;'), '主按钮深靛应统一 #4338CA（白字 6.29:1）');
-  assert.ok(brand.includes('--font-sans:') && brand.includes('--font-display:'));
+  assert.ok(brand.includes("@import '../../vendor/tri-design-system/src/styles/tokens.css';"), 'brand-tokens.css 应直接消费共享 tokens（vendor 派生）');
+  assert.ok(brand.includes('--indigo-deep: var(--brand-700);'), '主按钮深靛别名应指向 --brand-700（白字 6.29:1）');
+  assert.ok(brand.includes('--indigo-deepest: var(--brand-800);'));
+  assert.ok(!/#[0-9a-f]{6}/i.test(brand.replace(/\/\*[\s\S]*?\*\//g, '')), 'brand-tokens.css 不应再写死色值或 @font-face');
+  const tokens = read('vendor/tri-design-system/src/styles/tokens.css');
+  assert.ok(tokens.includes("font-family: 'Sora'"), '字体声明统一在共享 tokens v3');
+  assert.ok(tokens.includes('space-grotesk-latin-400.woff2') && tokens.includes('space-grotesk-latin-700.woff2'), 'Space Grotesk 应双档 400/700');
 
   const daily = read('src/pages/daily.css');
   assert.ok(daily.includes('--ui: var(--font-sans);'), 'daily 正文应走 Sora（--font-sans）');

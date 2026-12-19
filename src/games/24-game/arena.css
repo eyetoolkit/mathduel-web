@@ -42,7 +42,7 @@ body.arena {
   --teal-dim: #1e8a8e;
   --teal-soft: rgba(47, 196, 201, 0.14);
   /* 设计稿指定 display 用 Space Grotesk —— 与设计系统 --font-display 同款且已自托管
-     （public/fonts/space-grotesk-latin.woff2），无需新增字体资源。 */
+     （public/fonts/space-grotesk-latin-400.woff2 / -700.woff2），无需新增字体资源。 */
   --a-disp: var(--font-display);
   --a-ui: var(--font-display);
   --a-r-card: 16px;

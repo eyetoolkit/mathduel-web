@@ -29,7 +29,7 @@
     "e2e:i18n:hotswitch": "node scripts/e2e/i18n-hotswitch.cjs",
     "check:inmatch": "node scripts/check-inmatch-geometry.mjs",
     "test:smoke": "node tests/smoke-cdp.mjs",
-    "test": "node --experimental-strip-types --test tests/ui-v2-math.test.mjs tests/puzzle-accuracy.test.mjs"
+    "test": "node --experimental-strip-types --test tests/ui-v2-math.test.mjs tests/puzzle-accuracy.test.mjs tests/ui-theme.test.mjs"
   },
   "dependencies": {
     "@tri-sites/design-system": "file:./vendor/tri-design-system"
