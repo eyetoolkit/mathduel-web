@@ -1,0 +1,54 @@
+/* ============================================================
+ * NumeriDuel · 静态内容页主题切换按钮（.sb-theme）
+ * ------------------------------------------------------------
+ * 配合 /shared/theme-static.js 使用（/about/ /contact/ /privacy/
+ * /terms/ /join/ /404.html）。这些页自带内联浅色 token，不加载
+ * tokens.css，故此处颜色用兜底值 + 页面局部 token 变量。
+ * ============================================================ */
+.sb-theme {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line, #E3E6F0);
+  border-radius: 11px;
+  background: var(--white, #FFFFFF);
+  color: var(--mute, #5B6079);
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.sb-theme:hover {
+  color: var(--ink, #1E1B39);
+  border-color: var(--line2, #C7CBEE);
+}
+.sb-theme:focus-visible {
+  outline: 2px solid var(--indigo, #4F46E5);
+  outline-offset: 2px;
+}
+html[data-theme="dark"] .sb-theme {
+  background: #1A1B2E;
+  border-color: #2D2E48;
+  color: #FBBF24;
+}
+html[data-theme="dark"] .sb-theme:hover {
+  background: #222336;
+  border-color: #3A3C5A;
+  color: #FCD34D;
+}
+.top-in .sb-theme { margin-left: 0; }
+.sb-theme-float {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: 12px;
+  z-index: 60;
+  box-shadow: 0 4px 14px rgba(30, 27, 57, .12);
+}
+@media (max-width: 640px) {
+  .top-in .sb-theme { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-theme { transition: none; }
+}

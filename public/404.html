@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="NumeriDuel" />
   <meta name="theme-color" content="#F4F5F9" />
+<script>(function(){try{var t=localStorage.getItem("md-theme");if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0E0F1E");}}catch(e){}})();</script>
   <title>Page not found — NumeriDuel</title>
   <meta name="description" content="That page doesn't exist. Jump back into today's 24 Game instead." />
   <meta name="robots" content="noindex, follow" />
@@ -137,7 +138,21 @@
       .card{padding:28px 18px 24px}
       .links{display:none}
     }
-  </style>
+      /* 暗色（html[data-theme="dark"] 由早脚本 + /shared/theme-static.js 切换） */
+    html[data-theme="dark"]{
+      --paper:#12131F; --grid:rgba(165,180,252,.055); --grid2:rgba(165,180,252,.08);
+      --ink:#E8EAF4; --mute:#9AA0BC; --line:#2D2E48; --line2:#3A3C5A;
+      --white:#1A1B2E; --indigo:#A5B4FC;
+    }
+    html[data-theme="dark"] .top{background:rgba(18,19,31,.92)}
+    html[data-theme="dark"] .card{box-shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 40px -24px rgba(0,0,0,.65)}
+    html[data-theme="dark"] .cards-row span{background:#22243F}
+    html[data-theme="dark"] .cards-row span.red{color:#F87171;border-color:#5B2A2A}
+    html[data-theme="dark"] .btn-amber{color:#15121F}
+    html[data-theme="dark"] .btn-primary{background:#4F46E5}
+    html[data-theme="dark"] .btn-ghost{background:var(--white)}
+    html[data-theme="dark"] .btn-ghost:hover{background:#222336}
+</style>
 <link rel="stylesheet" href="/css/ios-feel.css">
 <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1170x2532.png">
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1290x2796.png">
@@ -146,6 +161,8 @@
 <!-- analytics-bootstrap (Phase0) -->
 <link rel="stylesheet" href="/shared/consent.css?v=ph0-1">
 <script src="/shared/analytics.js?v=ph0-1" defer></script>
+<link rel="stylesheet" href="/shared/theme-toggle.css?v=1" />
+<script src="/shared/theme-static.js?v=1" data-key="md-theme" data-dark="#0E0F1E" defer></script>
 </head>
 <body>
 

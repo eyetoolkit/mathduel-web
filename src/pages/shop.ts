@@ -8,6 +8,7 @@
    本页先把「买得到、激活得了、拥有即显示已拥有」闭环跑通。
    ═══════════════════════════════════════════════════════════════ */
 import './shop.css';
+import { initTheme } from '../theme';
 import { i18nT, onI18nChange } from '../games/_shared/i18n-t';
 import {
   shopCatalog, shopBuy, shopActivate, coinsMe,
@@ -307,3 +308,6 @@ void loadCatalog();
 onI18nChange(() => {
   applyI18nGrids();
 });
+
+/* 昼夜主题：应用已保存/系统偏好 + 绑定 .sb-theme 切换（与首页 / lobby 同一套 theme.ts） */
+initTheme();

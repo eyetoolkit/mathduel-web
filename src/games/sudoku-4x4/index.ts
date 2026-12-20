@@ -1,3 +1,4 @@
+import { initTheme } from '../../theme';
 /**
  * 4×4 数独 · UI 编排（小朋友入门款）
  * 模式：solo / daily（每日种子题）/ timed（45s 连解）/ battle（好友对战）/ random（随机匹配，走竞赛外壳）
@@ -831,3 +832,6 @@ if (modeFromUrl === 'battle' || modeFromUrl === 'random' || (new URLSearchParams
 }
 
 renderSide();
+
+/* 昼夜主题：应用已保存/系统偏好 + 绑定侧栏 .sb-theme（壳层翻转，对局区保持深色） */
+initTheme();

@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="NumeriDuel" />
 <meta name="theme-color" content="#F4F5F9" />
+<script>(function(){try{var t=localStorage.getItem("md-theme");if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0E0F1E");}}catch(e){}})();</script>
 <title>Privacy Policy — NumeriDuel</title>
 <meta name="description" content="What NumeriDuel stores: almost nothing. Local game preferences stay in your browser; no advertising trackers, no behavioural profiling." />
 <link rel="canonical" href="https://www.numeriduel.com/privacy/" />
@@ -91,6 +92,15 @@
   .sf-links a:hover{color:#fff}
   .sf-copy{color:rgba(255,255,255,.55);font-size:12px}
   @media (max-width:560px){ .doc{padding:26px 20px 24px} .links{display:none} }
+  /* 暗色（html[data-theme="dark"] 由早脚本 + /shared/theme-static.js 切换） */
+  html[data-theme="dark"]{
+    --paper:#12131F; --grid:rgba(165,180,252,.055); --grid2:rgba(165,180,252,.08);
+    --ink:#E8EAF4; --mute:#9AA0BC; --line:#2D2E48; --line2:#3A3C5A;
+    --white:#1A1B2E; --soft:#1D1F45; --indigo:#A5B4FC;
+  }
+  html[data-theme="dark"] .top{background:rgba(18,19,31,.92)}
+  html[data-theme="dark"] .doc{box-shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px -24px rgba(0,0,0,.65)}
+  html[data-theme="dark"] .tile:hover{background:#222336}
 </style>
 <link rel="stylesheet" href="/css/ios-feel.css">
 <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1170x2532.png">
@@ -100,6 +110,8 @@
 <!-- analytics-bootstrap (Phase0) -->
 <link rel="stylesheet" href="/shared/consent.css?v=ph0-1">
 <script src="/shared/analytics.js?v=ph0-1" defer></script>
+<link rel="stylesheet" href="/shared/theme-toggle.css?v=1" />
+<script src="/shared/theme-static.js?v=1" data-key="md-theme" data-dark="#0E0F1E" defer></script>
 </head>
 <body>
 

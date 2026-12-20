@@ -1,3 +1,4 @@
+import { initTheme } from '../../theme';
 /* === 通用竞赛外壳（1v1+多人+随机匹配） === */
 import { mountCompetition } from "../_shared/mp-client";
 import { recordDaily } from '../cross-game';
@@ -923,3 +924,6 @@ if (modeFromUrl === "battle" || modeFromUrl === "random" || (qs.get('room') || '
 }
 
 renderSide();
+
+/* 昼夜主题：应用已保存/系统偏好 + 绑定侧栏 .sb-theme（壳层翻转，对局区保持深色） */
+initTheme();

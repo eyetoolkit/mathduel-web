@@ -1,5 +1,6 @@
 /* My Journey（/me/）—— 复用 Daily Hub 的骨架变量，页面级样式独立 */
 @import './brand-tokens.css';
+@import './hub-theme.css';
 :root {
   --ink: #1E1B39; --indigo: var(--indigo-deep);
   --paper: #F4F5F9; --card: #FFFFFF; --line: #E3E6F0; --muted: #5B6079;
@@ -105,3 +106,4 @@ html[data-theme='dark'] body.mehub .mj-privacy { background: #1A1B2E; }
 html[data-theme='dark'] body.mehub .mj-coins-balance .num { color: var(--amber); }
 html[data-theme='dark'] body.mehub .mj-coinrow { background: #1A1B2E; }
 html[data-theme='dark'] body.mehub .mj-cr-src { color: var(--ink); }
+html[data-theme='dark'] body.mehub .dh-streak { background: #1A1B2E; border-color: #2D2E48; }

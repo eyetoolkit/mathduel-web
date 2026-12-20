@@ -7,6 +7,7 @@
      —— 全部来自已有端点，零后端改动
    ═══════════════════════════════════════════════════════════════ */
 import './daily.css';
+import { initTheme } from '../theme';
 import {
   getDailyStreak, getTodaysDones, todayKey, gameName,
   type GameId,
@@ -389,3 +390,6 @@ onI18nChange(() => {
   renderCards();
   if (repaintRank) repaintRank();
 });
+
+/* 昼夜主题：应用已保存/系统偏好 + 绑定 .sb-theme 切换（与首页 / lobby 同一套 theme.ts） */
+initTheme();

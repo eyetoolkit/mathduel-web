@@ -1,5 +1,6 @@
 /* Coin Shop（/shop/）—— 复用 Me Hub 骨架变量，页面级样式独立（与 me.css 同 token 体系） */
 @import './brand-tokens.css';
+@import './hub-theme.css';
 :root {
   --ink: #1E1B39; --indigo: var(--indigo-deep);
   --paper: #F4F5F9; --card: #FFFFFF; --line: #E3E6F0; --muted: #5B6079;

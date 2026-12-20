@@ -2,6 +2,7 @@
    NumeriDuel Worksheets 样式 —— 屏幕预览（纸感）+ 打印（黑白省墨）
    ═══════════════════════════════════════════════════════════════ */
 @import './brand-tokens.css';
+@import './hub-theme.css';
 :root {
   --ink: #1E1B39;
   --indigo: var(--indigo-deep);
@@ -126,6 +127,48 @@ body.ws {
 .ans-sudoku { display: flex; gap: 10px; align-items: center; padding: 8px 0; flex-wrap: wrap; }
 .ans-sudoku > b { color: var(--indigo); }
 .ans-sudoku .sg { transform: scale(.82); transform-origin: left center; margin-right: -30px; }
+
+/* ─── 暗色模式（仅屏幕：@media screen 包裹，打印始终是白纸黑字） ─── */
+@media screen {
+  html[data-theme="dark"] body.ws {
+    --ink: #E8EAF4;
+    --indigo: #A5B4FC;
+    --paper: #12131F;
+    --line: #2D2E48;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  html[data-theme="dark"] body.ws .ws-top { background: #1A1B2E; border-bottom-color: var(--line); box-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+  html[data-theme="dark"] body.ws .ws-brand span,
+  html[data-theme="dark"] body.ws .ws-opt,
+  html[data-theme="dark"] body.ws .ws-title .ws-diff,
+  html[data-theme="dark"] body.ws .ws-meta,
+  html[data-theme="dark"] body.ws .eq-op,
+  html[data-theme="dark"] body.ws .sg td.filled { color: #9AA0BC; }
+  html[data-theme="dark"] body.ws .ws-blurb,
+  html[data-theme="dark"] body.ws .eq-hint,
+  html[data-theme="dark"] body.ws .ans-more { color: #8A90B0; }
+  html[data-theme="dark"] body.ws .ws-tab,
+  html[data-theme="dark"] body.ws .ws-btn,
+  html[data-theme="dark"] body.ws .ws-opt select { background: #1A1B2E; color: var(--ink); border-color: var(--line); }
+  html[data-theme="dark"] body.ws .ws-tab:hover,
+  html[data-theme="dark"] body.ws .ws-btn:hover { border-color: #818CF8; color: #C7D2FE; }
+  html[data-theme="dark"] body.ws .ws-tab.on,
+  html[data-theme="dark"] body.ws .ws-btn.prim,
+  html[data-theme="dark"] body.ws .c24-chip { background: #4F46E5; border-color: #4F46E5; color: #fff; }
+  html[data-theme="dark"] body.ws .ws-btn.prim:hover { background: #4338CA; color: #fff; }
+  html[data-theme="dark"] body.ws .sheet { background: #1A1B2E; border-color: var(--line); box-shadow: 0 8px 30px rgba(0, 0, 0, .45); }
+  html[data-theme="dark"] body.ws .ws-empty p { color: #B4B9D6; }
+  html[data-theme="dark"] body.ws .pcard { border-color: #35385A; }
+  html[data-theme="dark"] body.ws .pno { color: #A5B4FC; }
+  html[data-theme="dark"] body.ws .eq-target { color: #FBBF24; }
+  html[data-theme="dark"] body.ws .eq-cell { background: #12131F; border-color: #35385A; color: var(--ink); }
+  html[data-theme="dark"] body.ws .sg td { border-color: #4A4E6E; color: var(--ink); }
+  html[data-theme="dark"] body.ws .ws-answers { border-top-color: #4A4E6E; }
+  html[data-theme="dark"] body.ws .ws-answers h2,
+  html[data-theme="dark"] body.ws .ans-line b,
+  html[data-theme="dark"] body.ws .ans-sudoku > b { color: #A5B4FC; }
+}
 
 /* ─── 打印 ─── */
 @media print {

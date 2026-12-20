@@ -21,6 +21,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="NumeriDuel" />
   <meta name="theme-color" content="#F4F5F9" />
+  <script>(function(){try{var t=localStorage.getItem("md-theme");if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0E0F1E");}}catch(e){}})();</script>
   <title>Equation Pyramid · Hit the Target | NumeriDuel</title>
   <meta name="description" content="Pick three cells in click order — the click order is the formula. Multiply and divide first, then add and subtract. Reach the target." />
   <link rel="canonical" href="https://www.numeriduel.com/games/equation-pyramid/" />
@@ -175,6 +176,7 @@
   <div class="sb-top">
     <a class="logo" href="/">Numeri<b>Duel</b></a>
     <button class="sb-collapse" id="pgCollapse" title="Collapse sidebar" aria-label="Collapse sidebar" data-i18n-title="mp.collapse_sidebar" data-i18n-aria-label="mp.collapse_sidebar">«</button>
+    <button class="sb-theme" type="button" title="Toggle theme" aria-label="Toggle theme" aria-pressed="false" data-i18n-title="mp.toggle_theme" data-i18n-aria-label="mp.toggle_theme"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z"/></svg></button>
   </div>
   <div class="sb-login">
     <a class="btn-play" href="/games/equation-pyramid/?mode=daily"><span data-i18n="mp.play_now">Play now</span></a>

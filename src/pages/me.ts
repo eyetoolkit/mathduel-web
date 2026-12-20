@@ -6,6 +6,7 @@
    零网络请求、零账号 —— 这是隐私立场的具象化页面。
    ═══════════════════════════════════════════════════════════════ */
 import './me.css';
+import { initTheme } from '../theme';
 import {
   getDailyStreak, getTodaysDones, getBadges, getGamesPlayedCount,
   getTotalDailyDoneCount, todayKey, ALL_GAMES, GAME_NAME_KEYS,
@@ -236,3 +237,6 @@ function coinRowHtml(item: CoinHistoryItem): HTMLElement {
 
 /* 首次渲染（i18n 未就绪时也会先跑一次，ready 后由 onI18nChange 重渲） */
 renderCoinsSection();
+
+/* 昼夜主题：应用已保存/系统偏好 + 绑定 .sb-theme 切换（与首页 / lobby 同一套 theme.ts） */
+initTheme();

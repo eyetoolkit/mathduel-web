@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#F4F5F9" />
+<script>(function(){try{var t=localStorage.getItem("md-theme");if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0E0F1E");}}catch(e){}})();</script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="NumeriDuel" />
@@ -46,6 +47,14 @@
   .hint { margin-top:16px; font-size:.75rem; color:#9AA0B5; line-height:1.5; }
   .foot { margin-top:18px; font-size:.78rem; color:#9AA0B5; }
   .foot a { color:var(--indigo); font-weight:700; text-decoration:none; }
+  /* 暗色（html[data-theme="dark"] 由早脚本 + /shared/theme-static.js 切换） */
+  html[data-theme="dark"]{ --ink:#E8EAF4; --muted:#9AA0BC; --paper:#12131F; --line:#2D2E48; --indigo:#A5B4FC; }
+  html[data-theme="dark"] .card{background:#1A1B2E;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+  html[data-theme="dark"] #codeInput{background:#0E0F1E;border-color:#2D2E48;color:var(--ink)}
+  html[data-theme="dark"] #codeInput:focus{border-color:#818CF8}
+  html[data-theme="dark"] #goBtn{background:#4F46E5}
+  html[data-theme="dark"] #msg.ok{color:#4ADE80}
+  html[data-theme="dark"] .hint, html[data-theme="dark"] .foot{color:#8A90B0}
 </style>
 <link rel="stylesheet" href="/css/ios-feel.css">
 <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1170x2532.png">
@@ -55,6 +64,8 @@
 <!-- analytics-bootstrap (Phase0) -->
 <link rel="stylesheet" href="/shared/consent.css?v=ph0-1">
 <script src="/shared/analytics.js?v=ph0-1" defer></script>
+<link rel="stylesheet" href="/shared/theme-toggle.css?v=1" />
+<script src="/shared/theme-static.js?v=1" data-key="md-theme" data-dark="#0E0F1E" defer></script>
 </head>
 <body>
   <div class="card">

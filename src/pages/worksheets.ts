@@ -7,6 +7,7 @@
    答案页独立成页（break-before: page）。
    ═══════════════════════════════════════════════════════════════ */
 import './worksheets.css';
+import { initTheme } from '../theme';
 import { i18nT, onI18nChange, i18nLocale } from '../games/_shared/i18n-t';
 import {
   mulberry32, N as N9,
@@ -349,3 +350,6 @@ onI18nChange(() => {
   diffSel.value = keep;            // 重填下拉会回到默认项，把玩家选择还原回去
   relabelSet();
 });
+
+/* 昼夜主题：应用已保存/系统偏好 + 绑定 .sb-theme 切换（与首页 / lobby 同一套 theme.ts） */
+initTheme();

@@ -2,6 +2,7 @@
    NumeriDuel Daily Hub 样式（papergame 纸感，与首页同一套 token）
    ═══════════════════════════════════════════════════════════════ */
 @import './brand-tokens.css';
+@import './hub-theme.css';
 :root {
   --ink: #1E1B39; --mute: #5B6079; --line: #E3E6F0; --line2: #C7CBEE;
   --white: #FFFFFF; --indigo: var(--indigo-deep); --paper: #F4F5F9;
@@ -171,3 +172,26 @@ body.dhub {
   .tour-clock { font-size: 1.3rem; }
   .tour-prize { margin-left: 0; }
 }
+
+/* ─── 暗色模式（html[data-theme="dark"]；由 .sb-theme 切换，早脚本防 FOUC）
+   与 me.css / shop.css 暗色 token 同源（= fe-shared tokens v3 暗色档） ─── */
+html[data-theme="dark"] body.dhub {
+  --ink: #E8EAF4;
+  --mute: #9AA0BC;
+  --line: #2D2E48;
+  --line2: #35385A;
+  --white: #1A1B2E;
+  --paper: #12131F;
+  --indigo: #A5B4FC;
+  --good: #4ADE80;
+  background: var(--paper);
+  color: var(--ink);
+}
+html[data-theme="dark"] body.dhub .dh-top { background: rgba(18, 19, 31, .92); }
+html[data-theme="dark"] body.dhub .dcard:hover { box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .6); }
+html[data-theme="dark"] body.dhub .dcard.done { background: #0E2A1B; border-color: #1F5A3A; }
+html[data-theme="dark"] body.dhub .ring::after { background: var(--white); }
+html[data-theme="dark"] body.dhub .rrow.top1 { background: linear-gradient(90deg, rgba(251, 191, 36, .14), transparent); }
+html[data-theme="dark"] body.dhub .rtab.on,
+html[data-theme="dark"] body.dhub .tour-cta { background: #4F46E5; border-color: #4F46E5; color: #fff; }
+html[data-theme="dark"] body.dhub .tour-cta:hover { background: #4338CA; }

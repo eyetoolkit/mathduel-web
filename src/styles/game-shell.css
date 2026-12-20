@@ -533,3 +533,85 @@ body.arena :where([hidden]) { display: none !important; }
     align-content: center;
   }
 }
+
+/* ════════════════════════════════════════════════════════════
+ * 昼夜主题：壳层暗色（html[data-theme="dark"]）
+ * ------------------------------------------------------------
+ * 只翻转 papergames 壳层（页面底 / 侧栏 / 移动顶栏 / 侧栏按钮），
+ * 对局区仍用 arena.css 的深色皮肤（--a-* 不动）。
+ * 令牌值与 fe-shared tokens v3 暗色块同源（--bg #12131F / --surface
+ * #1A1B2E / --border #2D2E48 / --brand-text #A5B4FC）。
+ * ════════════════════════════════════════════════════════════ */
+
+/* 侧栏切换按钮（.sb-theme）：桌面 32px 贴合 26px 折叠键，移动端 44px 触摸目标 */
+.pg-sidebar .sb-theme {
+  flex: none; width: 32px; height: 32px; padding: 0;
+  border: 1px solid var(--pg-line); border-radius: 9px;
+  background: #fff; color: var(--pg-mute);
+  display: grid; place-items: center; cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.pg-sidebar .sb-theme:hover { color: var(--pg-ink); border-color: var(--pg-indigo-bright); }
+.pg-sidebar .sb-theme:focus-visible { outline: 2px solid var(--pg-indigo-bright); outline-offset: 2px; }
+body.has-papergames-shell.rail .pg-sidebar .sb-theme { display: none; }
+@media (max-width: 1119px) {
+  .pg-sidebar .sb-theme { width: 44px; height: 44px; margin-left: auto; }
+  body.has-papergames-shell.rail .pg-sidebar .sb-theme { display: grid; }
+}
+@media (prefers-reduced-motion: reduce) { .pg-sidebar .sb-theme { transition: none; } }
+
+html[data-theme="dark"] body.has-papergames-shell {
+  --pg-paper: #12131F;
+  --pg-paper-grid: rgba(165, 180, 252, .055);
+  --pg-paper-grid-2: rgba(165, 180, 252, .08);
+  --pg-ink: #E8EAF4;
+  --pg-mute: #9AA0BC;
+  --pg-mute-2: #6E7490;
+  --pg-line: #2D2E48;
+  --pg-line-2: #3A3C5A;
+  --pg-indigo: #A5B4FC;
+  --pg-indigo-bright: #C7D2FE;
+  --pg-amber: #FBBF24;
+  --pg-amber-2: #FCD34D;
+}
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar {
+  background: #1A1B2E; border-right-color: var(--pg-line);
+}
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .sb-collapse,
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .sb-back,
+html[data-theme="dark"] body.has-papergames-shell .pg-topbar .burger {
+  background: #1A1B2E; border-color: var(--pg-line); color: var(--pg-mute);
+}
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .sb-collapse:hover,
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .sb-back:hover {
+  color: var(--pg-ink); border-color: var(--pg-indigo);
+}
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .sb-theme {
+  background: #1A1B2E; border-color: var(--pg-line); color: var(--pg-amber-2);
+}
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .sb-theme:hover {
+  background: #222336; border-color: #4F46E5; color: #FCD34D;
+}
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .btn-play,
+html[data-theme="dark"] body.has-papergames-shell .pg-topbar .btn-play-top {
+  background: #4F46E5; color: #fff;
+}
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .btn-play:hover,
+html[data-theme="dark"] body.has-papergames-shell .pg-topbar .btn-play-top:hover { background: #4338CA; }
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .nav-item { color: #C3C7DE; }
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .nav-item:hover { background: #22243F; color: var(--pg-ink); }
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .nav-item.active { background: #262A5E; color: var(--pg-indigo); }
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .lang-pill { border-color: var(--pg-line); color: var(--pg-mute); }
+html[data-theme="dark"] body.has-papergames-shell .pg-sidebar .sb-copy { color: #6E7490; }
+html[data-theme="dark"] body.has-papergames-shell .pg-topbar {
+  background: rgba(18, 19, 31, .92); border-bottom-color: var(--pg-line);
+}
+html[data-theme="dark"] body.has-papergames-shell .pg-topbar .burger svg { stroke: var(--pg-ink); }
+html[data-theme="dark"] body.has-papergames-shell .md-first-hint {
+  background: rgba(26, 27, 46, .97); color: var(--pg-ink);
+  border-color: var(--pg-line); border-left-color: #818CF8;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .45);
+}
+html[data-theme="dark"] body.has-papergames-shell .md-first-hint .md-hint-b { color: var(--pg-mute); }
+html[data-theme="dark"] body.has-papergames-shell .md-first-hint .md-hint-x { color: var(--pg-mute); }

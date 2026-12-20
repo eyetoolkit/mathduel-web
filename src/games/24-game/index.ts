@@ -1,3 +1,4 @@
+import { initTheme } from '../../theme';
 /**
  * 24 点游戏 · UI 编排
  * 保留原实现全部行为（练习 / 每日挑战 5题·60s / 多人竞赛 99 人 / 分享），
@@ -2294,3 +2295,6 @@ onI18nChange(() => {
 })();
 // force-rebuild: trigger fresh CF Pages build so 24-game bundle reflects audit i18n fix
 // force-rebuild: trigger fresh CF Pages build so 24-game bundle reflects audit i18n fix
+
+/* 昼夜主题：应用已保存/系统偏好 + 绑定侧栏 .sb-theme（壳层翻转，对局区保持深色） */
+initTheme();

@@ -44,16 +44,18 @@ function current(): Theme {
   return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 
-/** 应用主题到 <html> 并同步所有切换按钮 + 地址栏主题色 */
-export function applyTheme(t: Theme): void {
+/** 应用主题到 <html> 并同步所有切换按钮 + 地址栏主题色（不落盘） */
+export function applyTheme(t: Theme, persist = true): void {
   const root = document.documentElement;
   if (t === 'dark') root.setAttribute('data-theme', 'dark');
   else root.removeAttribute('data-theme');
 
-  try {
-    localStorage.setItem(KEY, t);
-  } catch {
-    /* ignore */
+  if (persist) {
+    try {
+      localStorage.setItem(KEY, t);
+    } catch {
+      /* ignore */
+    }
   }
 
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -70,7 +72,22 @@ export function applyTheme(t: Theme): void {
 
 /** 启动时调用一次：应用已保存/系统偏好，并绑定委托点击监听 */
 export function initTheme(): void {
-  applyTheme(getStored() ?? systemPref());
+  const stored = getStored();
+  // 未设置档不落盘：跟随系统，并监听系统明暗切换实时生效（与 memoryduel / boardduel 三态一致）
+  applyTheme(stored ?? systemPref(), false);
+
+  if (!stored) {
+    try {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onChange = () => {
+        if (!getStored()) applyTheme(systemPref(), false);
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    } catch {
+      /* no matchMedia */
+    }
+  }
 
   // 委托监听：.sb-theme 在首页 SPA 重渲染后依然存在，无需重复绑定
   document.addEventListener('click', (e: MouseEvent) => {
@@ -83,5 +100,5 @@ export function initTheme(): void {
 
   // 🔴 标题/aria-label 是 applyTheme() 里写进去的，切语言不会自动重写
   //    （它们不是 data-i18n* 属性，i18n.js 管不到），必须整段重跑一次。
-  onI18nChange(() => applyTheme(current()));
+  onI18nChange(() => applyTheme(current(), false));
 }
