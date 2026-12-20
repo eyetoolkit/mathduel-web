@@ -118,7 +118,7 @@
     say('Looking up room ' + code + '…');
     btn.disabled = true;
     fetch('/api/rooms/' + encodeURIComponent(code), { credentials: 'same-origin' })
-      .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (res) {
         if (res.status === 404) {
           say('Room not found — check the code, or ask for a new link.', 'err');
