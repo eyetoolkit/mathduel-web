@@ -148,7 +148,9 @@ function wireDifficulty(): void {
     document.querySelectorAll<HTMLAnchorElement>('a.mode[data-mode]').forEach((a) => {
       const m = a.dataset.mode;
       if (!m || m === 'daily') return;
-      a.href = `/games/sudoku-6x6/?mode=${m}&d=${d}`;
+      // 难度行改写 href 时必须把 friend 映射成 battle：游戏页只识别 battle/random/room，写 mode=friend 会被弹回大厅
+      const modeParam = m === 'friend' ? 'battle' : m;
+      a.href = `/games/sudoku-6x6/?mode=${modeParam}&d=${d}`;
     });
   };
 
