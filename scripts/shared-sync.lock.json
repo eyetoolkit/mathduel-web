@@ -1,13 +1,13 @@
 {
   "site": "mathduel",
   "source": "eyetoolkit/fe-shared@main",
-  "updatedAt": "2026-12-19T22:45:07.860Z",
+  "updatedAt": "2026-12-25T06:11:59.958Z",
   "files": {
     "public/shared/identity.js": "762c05600e720bafdc9943af51b3e6c586a8a1fc9c0ed5cf7dc5dd19b3a8765e",
     "public/shared/coins.mjs": "605593ae72e2860a86c1f24c8c79a5186c5ed48fb2b6e88c01d0c95ce44f5c8b",
     "public/shared/tokens.css": "8fc4ae315a03c63e1ba8ff9c106fada5906f45f8d1732e1857be9dc745e33cda",
     "public/shared/ui-kit.css": "b2093a5027458e2c21d96b7e74b1b2afc0ac2c8ca0fc872dff6053bc1d6271ff",
-    "public/shared/analytics.js": "7c395059d4cd522b423efdf0cbf0b7120c338cdf3d798f2009953fa8c0d2c8a3",
+    "public/shared/analytics.js": "f9b739ed348074dcd85adc40bd4d07460bb89001886cf4dd52511ad13a58b09e",
     "public/shared/consent.css": "3b5b08a95b29d9b6062e7fc345a3b1acc7a0ebc729ffd6cb848751dde2ace441",
     "vendor/tri-design-system/src/styles/tokens.css": "8fc4ae315a03c63e1ba8ff9c106fada5906f45f8d1732e1857be9dc745e33cda"
   }
