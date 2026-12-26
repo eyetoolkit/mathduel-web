@@ -1,0 +1,129 @@
+/* T8 Cookie 同意条胶囊化（非锁本地覆盖层；挂在 /shared/consent.css 之后）
+   - Reject 不弱化（opacity:1、同级 44px 高、1.5px 实色描边，文字对比度 ≥4.5）
+   - 胶囊圆角（桌面 999px、窄屏 24px），移动端紧凑单行 ~54px 高
+   - 对局沉浸态通过 .pg-main 底部让位 + 横幅定位不覆盖作答热区 */
+body #duel-consent.duel-consent {
+  left: 50% !important;
+  right: auto !important;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  transform: translateX(-50%) !important;
+  width: min(720px, calc(100vw - 24px)) !important;
+  max-width: none !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: #1f2330 !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.09) !important;
+  overflow: hidden !important;
+}
+html[data-theme="dark"] body #duel-consent.duel-consent {
+  background: #16182a !important;
+  color: #e7e9f3 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+}
+body #duel-consent.duel-consent .dc-inner {
+  max-width: none !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 6px 8px 6px 18px !important;
+}
+body #duel-consent.duel-consent .dc-text {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  font-size: 12.5px !important;
+  line-height: 1.35 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+body #duel-consent.duel-consent .dc-actions {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+body #duel-consent.duel-consent button {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  padding: 6px 16px !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+}
+body #duel-consent.duel-consent .dc-reject,
+body #duel-consent.duel-consent .dc-reject:hover {
+  opacity: 1 !important;
+  background: #ffffff !important;
+  color: #1f2330 !important;
+  border: 1.5px solid #475569 !important;
+}
+html[data-theme="dark"] body #duel-consent.duel-consent .dc-reject {
+  background: #16182a !important;
+  color: #e7e9f3 !important;
+  border-color: #94a3b8 !important;
+}
+body #duel-consent.duel-consent .dc-accept {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+  border: 1.5px solid #4f46e5 !important;
+}
+body #duel-consent.duel-consent .dc-accept:hover {
+  background: #4338ca !important;
+  border-color: #4338ca !important;
+}
+/* 非对局页给页面底部留出胶囊高度，确保滚到底后主 CTA/页脚不被盖住 */
+body:not(.in-match):has(> #duel-consent.duel-consent) {
+  padding-bottom: 76px !important;
+}
+/* 对局态：在 .pg-main 内部让出底部胶囊空间（flex 子项收缩，不产生额外 scrollHeight） */
+body.in-match:has(> #duel-consent.duel-consent) .pg-main {
+  padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+@media (max-width: 560px) {
+  body #duel-consent.duel-consent {
+    width: calc(100vw - 16px) !important;
+    bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 24px !important;
+  }
+  body #duel-consent.duel-consent .dc-inner {
+    gap: 8px !important;
+    padding: 5px 8px 5px 12px !important;
+  }
+  body #duel-consent.duel-consent .dc-text {
+    font-size: 11.5px !important;
+    line-height: 1.3 !important;
+    -webkit-line-clamp: 2 !important;
+  }
+  body #duel-consent.duel-consent .dc-actions {
+    gap: 6px !important;
+  }
+  body #duel-consent.duel-consent button {
+    font-size: 12px !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 6px 11px !important;
+  }
+  body.in-match:has(> #duel-consent.duel-consent) .pg-main {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* 横屏极矮屏：胶囊贴右下紧凑横排，减少横向遮挡 */
+@media (max-height: 500px) and (orientation: landscape) {
+  body #duel-consent.duel-consent {
+    left: auto !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    transform: none !important;
+    width: min(430px, calc(100vw - 16px)) !important;
+    border-radius: 26px !important;
+  }
+  body.in-match:has(> #duel-consent.duel-consent) .pg-main {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

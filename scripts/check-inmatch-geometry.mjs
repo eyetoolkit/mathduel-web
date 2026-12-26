@@ -25,7 +25,8 @@
  *     PREVIEW_PORT  预览服务端口（默认 4173）
  *     CHROME_BIN    浏览器可执行路径（默认按平台探测：Edge/Chrome → google-chrome/chromium）
  *     GATE_OUT      输出目录（默认 <cwd>/.inmatch-gate，含失败场景截图）
- *     GATE_TIMEOUT  单场景总超时 ms（默认 30000）
+ *     GATE_TIMEOUT  单场景总超时 ms（默认 45000）
+ *     GATE_COOKIE_STATES  Cookie 同意态（默认 present,granted 双态都测；可逗号分隔覆盖）
  *
  * 退出码：0 全过；1 有失败；2 环境不可用（无浏览器 / preview 不通）。
  */
@@ -38,7 +39,7 @@ import { join } from 'node:path';
 const PORT_PREVIEW = Number(process.env.PREVIEW_PORT || 4173);
 const BASE = `http://127.0.0.1:${PORT_PREVIEW}`;
 const OUT_DIR = process.env.GATE_OUT || join(process.cwd(), '.inmatch-gate');
-const CASE_TIMEOUT = Number(process.env.GATE_TIMEOUT || 30000);
+const CASE_TIMEOUT = Number(process.env.GATE_TIMEOUT || 45000);
 // GATE_FONT_SCALE=1.125 → 把根字号放大 12.5%，模拟 CI(Linux) 更宽的字体度量。
 // 用于「本地全绿 / CI 红」的二分诊断：先复现环境差，再判是不是产品 bug（红线 #156）。
 const FONT_SCALE = Number(process.env.GATE_FONT_SCALE || 0);
@@ -241,31 +242,91 @@ const Q = `(function(){
     })()};
 })()`;
 
+
+// T8 Cookie 胶囊合规与不遮挡对局热区判据（present 态测胶囊与热区中心可点；granted 态确认无横幅）
+const CQ = `(function(){
+  var b=document.getElementById('duel-consent');
+  if(!b) return {present:false};
+  var r=b.getBoundingClientRect(), cs=getComputedStyle(b), vh=window.innerHeight, vw=window.innerWidth;
+  var rej=b.querySelector('.dc-reject,[data-dc="reject"]'), acc=b.querySelector('.dc-accept,[data-dc="accept"]');
+  function lum(rgb){var m=(rgb||'').match(/[\\d.]+/g)||[0,0,0];var v=m.slice(0,3).map(function(x){x=parseFloat(x)/255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4);});return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2];}
+  function ratio(el){var st=getComputedStyle(el),l1=lum(st.color),l2=lum(st.backgroundColor);return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
+  var covered=[], seen=[];
+  document.querySelectorAll('.pk, .s9-pad button, .s6-pad button, .s4-pad button, .ep-tool, .card, .op-btn, .actions button, main button, .pad button').forEach(function(el){
+    if(seen.indexOf(el)>=0) return; seen.push(el);
+    var st=getComputedStyle(el);
+    if(st.display==='none'||st.visibility==='hidden'||parseFloat(st.opacity||'1')<0.1) return;
+    var rr=el.getBoundingClientRect(); if(rr.width<4||rr.height<4) return;
+    var cx=rr.left+rr.width/2, cy=rr.top+rr.height/2;
+    if(cx<0||cy<0||cx>vw||cy>vh) return;
+    var hit=document.elementFromPoint(Math.round(cx), Math.round(cy));
+    if(hit && (hit===b || b.contains(hit))) covered.push(((el.id||el.className||'')+'').split(' ')[0]+'@'+Math.round(cx)+','+Math.round(cy));
+  });
+  return {
+    present:true,
+    inVp: r.top>=-1 && r.bottom<=vh+1 && r.left>=-1 && r.right<=vw+1,
+    radius: parseFloat(cs.borderRadius)||0,
+    rejOp: rej ? parseFloat(getComputedStyle(rej).opacity) : -1,
+    rejH: rej ? Math.round(rej.getBoundingClientRect().height) : -1,
+    accH: acc ? Math.round(acc.getBoundingClientRect().height) : -1,
+    rejCr: rej ? Math.round(ratio(rej)*100)/100 : 0,
+    accCr: acc ? Math.round(ratio(acc)*100)/100 : 0,
+    covered: covered
+  };
+})()`;
+
+const COOKIE_STATES = String(process.env.GATE_COOKIE_STATES || 'present,granted')
+  .split(',').map((x) => x.trim()).filter(Boolean);
+for (const cs of COOKIE_STATES) {
+  if (cs !== 'present' && cs !== 'granted') {
+    console.error('FATAL: 未知 GATE_COOKIE_STATES 取值 ' + cs);
+    process.exit(2);
+  }
+}
+
 const out = [];
 let pass = 0, fail = 0;
 for (const [id, url, b, c, n, nw, w, h, immersive] of CASES) {
+ for (const cookieState of COOKIE_STATES) {
+  const cid = `${id}@${cookieState}`;
   try {
     await withTimeout((async () => {
       const t = await tab('about:blank');
       const cd = await C.connect(t.webSocketDebuggerUrl);
       await cd.send('Runtime.enable');
+      await cd.send('Page.enable');
+      await cd.send('Page.addScriptToEvaluateOnNewDocument', {
+        source: cookieState === 'granted'
+          ? "try{localStorage.setItem('duel_consent','granted');}catch(e){}"
+          : "try{localStorage.removeItem('duel_consent');}catch(e){}",
+      });
       await cd.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 1000 });
       await cd.send('Page.navigate', { url: BASE + url });
-      // 🔴 CI 环境模拟开关：Linux 字体度量比 Windows 宽，tab/chrome 文字更宽会改变几何。
-      //   本地全绿 / CI 红时，用 `GATE_FONT_SCALE=1.125` 复现，不必改产品代码去迎合判据
-      //   （红线 #156：先模拟环境差再判是不是真 bug）。默认关闭，保持与线上真实一致。
       if (FONT_SCALE) {
         await sleep(200);
-        try { await cd.eval(`document.documentElement.style.fontSize='${FONT_SCALE * 100}%'`); } catch { /* 页面未就绪则跳过 */ }
+        try { await cd.eval(`document.documentElement.style.fontSize='${FONT_SCALE * 100}%'`) } catch { /* retry below */ }
       }
       let rendered = false;
       for (let i = 0; i < 48; i++) {
         try { if ((await cd.eval(`document.querySelectorAll('${c}').length`)) >= nw) { rendered = true; break; } } catch { /* retry */ }
         await sleep(250);
       }
-      await sleep(700);
+      if (FONT_SCALE) {
+        try { await cd.eval(`document.documentElement.style.fontSize='${FONT_SCALE * 100}%'`); } catch { /* ignore */ }
+      }
+      // present 态必须等到 #duel-consent 真实挂载（超时硬失败，绝不空过）；granted 态预留注入窗口后必须无横幅
+      let cookiePresent = false;
+      if (cookieState === 'present') {
+        for (let i = 0; i < 48; i++) {
+          try { if (await cd.eval(`!!document.getElementById('duel-consent')`)) { cookiePresent = true; break; } } catch { /* retry */ }
+          await sleep(250);
+        }
+      }
+      await sleep(900);
       const r = await cd.eval(Q.replace('BOARDSEL', JSON.stringify(b)).replace('CELLSEL', JSON.stringify(c)));
-      out.push({ id, w, h, ...r });
+      const ck = await cd.eval(CQ);
+      r.cookie = ck;
+      out.push({ id: cid, cookieState, w, h, ...r });
       const errs = [];
       if (!rendered) errs.push('NOT_RENDERED');
       if (n > 0 && r.rows !== n) errs.push(`rows=${r.rows}/${n}`);
@@ -274,19 +335,24 @@ for (const [id, url, b, c, n, nw, w, h, immersive] of CASES) {
       if (r.fontOver > 0) errs.push(`fontOver=${r.fontOver}`);
       if (r.tabs) {
         if (r.tabs.offs.length) errs.push(`tabOffscreen=${JSON.stringify(r.tabs.offs)}`);
-        // 溢出却不给滚 = 溢出部分永久不可达（隐藏滚动条，用户也不会意识到能滑）
         else if (r.tabs.sw > r.tabs.cw + 1 && !/auto|scroll/.test(r.tabs.ovx)) errs.push(`tabUnscrollable=${r.tabs.sw}/${r.tabs.cw}`);
       }
+      if (cookieState === 'present') {
+        if (!ck.present || !cookiePresent) errs.push('cookie_missing');
+        else {
+          if (!ck.inVp) errs.push('cookieOutsideViewport');
+          if (ck.radius < 16) errs.push(`cookieRadius=${ck.radius}`);
+          if (ck.rejOp < 0.99) errs.push(`cookieRejectOpacity=${ck.rejOp}`);
+          if (ck.rejH < 44 || ck.accH < 44) errs.push(`cookieBtnHeight=${ck.rejH}/${ck.accH}`);
+          if (ck.rejCr < 4.5 || ck.accCr < 4.5) errs.push(`cookieContrast=${ck.rejCr}/${ck.accCr}`);
+          if (ck.covered.length) errs.push(`cookieCovered=${ck.covered.length}(${ck.covered.slice(0, 4).join(' ')})`);
+        }
+      } else if (ck.present) {
+        errs.push('cookiePresentInGranted');
+      }
       if (immersive) {
-        // 沉浸态要求零滚动，但对「360×640 极矮视口 + 对战双方条」有一个已记录的设计取舍：
-        // 双方条 + 2×2 HUD 合计 ~736px > 640px 屏，物理上放不下。此时棋盘与数字键盘
-        // **仍在首屏内**（实测 padB=593 < vh=640、rows=9、un=0），多出的 96px 是可滚的
-        // 对方信息条 —— 属「信息让位」的有意取舍，不是布局失效。
-        // 🔴 绝不能为了让门禁变绿而删掉 pgScroll 判据（红线 #156：永远绿的断言是装饰）。
-        // 判据是**主断言成立才豁免**：unreachable / 裁切 / 字体溢出 / rows 任一不过，照样 FAIL。
         const tradeoff = TALL_CHROME_TRADEOFFS.includes(id);
         if (r.pgScroll !== 0) {
-          // 逐项列出「严重项」，让白名单放行与否可复核（而不是一个空心的 true/false）
           const severe = [];
           if (r.un > 0) severe.push(`unreachable=${r.un}`);
           if (r.over > 2) severe.push(`clip=${r.over}`);
@@ -294,7 +360,7 @@ for (const [id, url, b, c, n, nw, w, h, immersive] of CASES) {
           if (n > 0 && r.rows !== n) severe.push(`rows=${r.rows}/${n}`);
           if (r.padB > h + 2 && !PAD_MAY_SCROLL_BELOW_FOLD.includes(id)) severe.push(`padBelowFold=${r.padB}/${h}`);
           if (tradeoff && !severe.length) {
-            console.warn(`  ! ${id} 已知取舍：chrome 超一屏 ${r.pgScroll}px，但棋盘与键盘均在首屏（pad=${r.padB}/${h}），按设计放行`);
+            console.warn(`  ! ${cid} 已知取舍：chrome 超一屏 ${r.pgScroll}px，但棋盘与键盘均在首屏（pad=${r.padB}/${h}），按设计放行`);
           } else if (tradeoff) {
             errs.push(`scroll=${r.pgScroll}&严重项[${severe.join(', ')}]`);
           } else {
@@ -307,23 +373,25 @@ for (const [id, url, b, c, n, nw, w, h, immersive] of CASES) {
       }
       if (errs.length) {
         fail++;
-        console.log(`FAIL ${id.padEnd(15)} board=${r.bw}x${r.bh} ${errs.join(' ')}${r.unList.length ? ' ' + JSON.stringify(r.unList) : ''}`);
+        console.log(`FAIL ${cid.padEnd(30)} board=${r.bw}x${r.bh} ${errs.join(' ')}${r.unList.length ? ' ' + JSON.stringify(r.unList) : ''}`);
         try {
           const cap = await cd.send('Page.captureScreenshot', { format: 'png' });
-          writeFileSync(join(OUT_DIR, `fail-${id}.png`), Buffer.from(cap.data, 'base64'));
+          writeFileSync(join(OUT_DIR, `fail-${id}-${cookieState}.png`), Buffer.from(cap.data, 'base64'));
         } catch { /* screenshot best-effort */ }
       } else {
         pass++;
-        console.log(`PASS ${id.padEnd(15)} board=${r.bw}x${r.bh} rows=${r.rows} pad=${r.padB}/${h} scroll=${r.pgScroll}${r.tabs ? ` tabs=${r.tabs.count}@${r.tabs.left}..${r.tabs.right}${r.tabs.sw > r.tabs.cw + 1 ? ` (scroll ${r.tabs.sw}/${r.tabs.cw})` : ''}` : ''}`);
+        const ckInfo = ck.present ? ` cookie(h=${ck.rejH},r=${ck.radius},cr=${ck.rejCr})` : '';
+        console.log(`PASS ${cid.padEnd(30)} board=${r.bw}x${r.bh} rows=${r.rows} pad=${r.padB}/${h} scroll=${r.pgScroll}${ckInfo}${r.tabs ? ` tabs=${r.tabs.count}@${r.tabs.left}..${r.tabs.right}` : ''}`);
       }
       await cd.send('Page.close').catch(() => {});
       cd.close();
-    })(), CASE_TIMEOUT, id);
+    })(), CASE_TIMEOUT, cid);
   } catch (e) {
     fail++;
-    console.log(`FAIL ${id.padEnd(15)} ${e.message.slice(0, 140)}`);
-    out.push({ id, w, h, error: e.message });
+    console.log(`FAIL ${cid.padEnd(30)} ${e.message.slice(0, 140)}`);
+    out.push({ id: cid, cookieState, w, h, error: e.message });
   }
+ }
 }
 
 writeFileSync(join(OUT_DIR, 'result.json'), JSON.stringify(out, null, 2));

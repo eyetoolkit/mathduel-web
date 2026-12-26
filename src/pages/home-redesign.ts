@@ -216,7 +216,7 @@ function sidebarHtml(): string {
   // P0 前这里是 is-disabled 灰态 + "Coming soon" pill；P0 先指向 /me/ 金币流水区，
   // P1 商店页上线后改指 /shop/（真正的消耗口：头像/表情 购买 + 激活）。
   const coinShop = `
-    <a class="nav-item" href="/shop/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><label style="cursor:inherit" data-i18n="mp.coin_shop">Coin Shop 🪙</label></a>
+    <a class="nav-item" href="/shop/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><label style="cursor:inherit" data-i18n="mp.coin_shop">Coin Shop</label></a>
   `;
 
   const helpGroup = `

@@ -9,6 +9,7 @@
  * 幂等 —— 重复调用无副作用，但重复「绑定」会让 toggle 相互抵消。
  */
 import { initTheme } from '../theme';
+import { initViewTransitions } from '../shared/view-transition';
 import { registerSW } from '../pwa';
 import { initArenaLobby } from '../games/_shared/arena-t6-lobby';
 
@@ -23,6 +24,7 @@ export function wireLobbyChrome(): void {
 
   // 白天/夜晚主题切换：首页与各 lobby 共用此模块，一处绑定覆盖全站
   initTheme();
+  initViewTransitions();
 
   const burger = document.getElementById('burger');
   const overlay = document.getElementById('overlay');
