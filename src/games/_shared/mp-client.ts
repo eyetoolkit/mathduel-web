@@ -17,6 +17,7 @@
 
 import { i18nT, onI18nChange } from './i18n-t';
 import { isClassroom, ensureStudentCode, reportRound } from './teacher-track';
+import { createMatchPollLoop, type MatchPollLoopHandle } from './match-poll-loop.ts';
  import { genRoomCode, normalizeRoomCode, isValidRoomCode, ROOM_CODE_LEN } from './room-code';
 
 /** 数学站生产环境 host（数学站改名路线图 2026-09-30：mathduel.games → numeriduel.com）
@@ -560,7 +561,7 @@ export class MpShell {
 
   /* ===================== 随机匹配 ===================== */
   private matchId = '';
-  private matchPoll: number | null = null;
+  private matchPoll: MatchPollLoopHandle | null = null;
 
   async startRandomMatch(): Promise<void> {
     if (this.demo) { this.lobbyErr('Random match needs the live site'); return; }
@@ -597,34 +598,41 @@ export class MpShell {
   }
 
   private pollRandomMatch(): void {
-    if (this.matchPoll) window.clearInterval(this.matchPoll);
-    const startedAt = Date.now();
-    this.matchPoll = window.setInterval(async () => {
-      if (!this.matchId) { this.stopRandomMatch(false); return; }
-      try {
-        const r = await fetch('/api/match/poll?matchId=' + encodeURIComponent(this.matchId) + '&game=' + encodeURIComponent(this.adapter.gameType));
-        const d = await r.json().catch(() => ({}));
-        if (d && d.status === 'matched' && d.code) {
-          this.stopRandomMatch(false);
-          // 清除「Searching — this stays open for 30s…」残留：进房后该文案
-          // 仍挂在 #mpLobbyErr 上，切回 lobby 视图时玩家会看到自相矛盾的提示
-          // （2026-10-25 实测复现；超时分支本就覆盖文案，唯独成功分支漏了）。
-          this.lobbyErr('');
-          this.isHost = false;
-          this.connectWS(d.code);
-          return;
-        }
-      } catch { /* 网络抖动继续轮询 */ }
-      if (Date.now() - startedAt > 30000) {
+    if (this.matchPoll) { this.matchPoll.stop(); this.matchPoll = null; }
+    // B12：后台标签页暂停 2.5s 网络轮询但保留 30s 墙钟超时；回前台立即补一次轮询
+    this.matchPoll = createMatchPollLoop({
+      intervalMs: 2500,
+      maxDurationMs: 30000,
+      isActive: () => !!this.matchId,
+      onInactive: () => this.stopRandomMatch(false),
+      onPoll: async () => {
+        if (!this.matchId) return true;
+        try {
+          const r = await fetch('/api/match/poll?matchId=' + encodeURIComponent(this.matchId) + '&game=' + encodeURIComponent(this.adapter.gameType));
+          const d = await r.json().catch(() => ({}));
+          if (d && d.status === 'matched' && d.code) {
+            this.stopRandomMatch(false);
+            // 清除「Searching — this stays open for 30s…」残留：进房后该文案
+            // 仍挂在 #mpLobbyErr 上，切回 lobby 视图时玩家会看到自相矛盾的提示
+            // （2026-10-25 实测复现；超时分支本就覆盖文案，唯独成功分支漏了）。
+            this.lobbyErr('');
+            this.isHost = false;
+            this.connectWS(d.code);
+            return true;
+          }
+        } catch { /* 网络抖动继续轮询 */ }
+        return false;
+      },
+      onTimeout: () => {
         this.stopRandomMatch(true);
         this.lobbyErr('No opponent right now — try Create Room');
         this.resetRandomBtn();
-      }
-    }, 2500);
+      },
+    });
   }
 
   private stopRandomMatch(cancel: boolean): void {
-    if (this.matchPoll) { window.clearInterval(this.matchPoll); this.matchPoll = null; }
+    if (this.matchPoll) { this.matchPoll.stop(); this.matchPoll = null; }
     if (cancel && this.matchId) {
       const id = this.matchId; const game = this.adapter.gameType;
       try { fetch('/api/match/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ matchId: id, gameType: game }) }); } catch { /* ignore */ }
