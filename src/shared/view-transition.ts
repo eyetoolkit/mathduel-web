@@ -17,11 +17,12 @@ export const VT_NAMES = {
 const VT_MARK = 'data-vt-name';
 const LOCALE_PREFIX_RE = /^\/(?:en|zh|ja|es|fr|de)(?=\/)/;
 const LOCALE_HOME_RE = /^\/(?:en|zh|ja|es|fr|de)$/;
-const LOBBY_RE = /^\/games\/(?:sudoku|sudoku-6x6|sudoku-4x4|24-game|equation-pyramid)(?:\/lobby)?$/;
+const LOBBY_RE = /^\/games\/(?:sudoku|sudoku-6x6|sudoku-4x4|24-game|equation-pyramid)\/lobby$/;
 const BLOCKED_PARAMS = ['mode', 'room', 'join'];
 
 interface VTEventLike {
   viewTransition?: {
+    ready?: Promise<unknown>;
     finished?: Promise<unknown>;
     skipTransition?: () => void;
   } | null;
@@ -127,7 +128,12 @@ function safeSkip(vt: NonNullable<VTEventLike['viewTransition']>): void {
 
 function settleCleanup(vt: NonNullable<VTEventLike['viewTransition']>, doc: Document): void {
   const done = (): void => clearViewTransitionNames(doc);
-  try { if (vt.finished && typeof vt.finished.then === 'function') vt.finished.then(done, done); } catch { /* ignore */ }
+  const noop = (): void => {};
+  // Attach rejection handlers on both ready and finished before any branch/skipTransition.
+  try {
+    if (vt.ready && typeof vt.ready.then === 'function') vt.ready.then(noop, noop);
+    if (vt.finished && typeof vt.finished.then === 'function') vt.finished.then(done, done);
+  } catch { /* ignore */ }
 }
 
 function resolveDestUrl(ev: VTEventLike): string {
@@ -139,6 +145,7 @@ function resolveDestUrl(ev: VTEventLike): string {
 export function handlePageSwap(ev: VTEventLike, win: Window, doc: Document): void {
   const vt = ev ? ev.viewTransition : null;
   if (!vt) { clearViewTransitionNames(doc); return; }
+  settleCleanup(vt, doc);
   if (!isViewTransitionPath(win.location.pathname, win.location.search) || !isStableLobbyDom(doc)) {
     clearViewTransitionNames(doc);
     safeSkip(vt);
@@ -161,21 +168,33 @@ export function handlePageSwap(ev: VTEventLike, win: Window, doc: Document): voi
     return;
   }
   assignViewTransitionNames(doc, win);
-  settleCleanup(vt, doc);
 }
 
 export function handlePageReveal(ev: VTEventLike, win: Window, doc: Document): void {
   clearViewTransitionNames(doc);
   const vt = ev ? ev.viewTransition : null;
   if (!vt) return;
+  settleCleanup(vt, doc);
   if (!isViewTransitionPath(win.location.pathname, win.location.search) || !isStableLobbyDom(doc)) return;
   if (isReducedMotion(doc, win)) { safeSkip(vt); return; }
   assignViewTransitionNames(doc, win);
-  settleCleanup(vt, doc);
 }
 
 export function handlePageHide(doc: Document): void {
   clearViewTransitionNames(doc);
+}
+
+function onUnhandledRejection(ev: PromiseRejectionEvent): void {
+  try {
+    const reason = ev.reason as { name?: string; message?: string } | null | undefined;
+    const name = reason && reason.name ? String(reason.name) : '';
+    const msg = reason && typeof reason.message === 'string' ? reason.message : String(reason || '');
+    // Cross-document VT aborts (destination opted out after pageswap, or page already revealed)
+    // reject a browser-internal promise not exposed as ready/finished. Suppress only that abort.
+    if (name === 'InvalidStateError' && msg.indexOf('Transition was aborted') !== -1) {
+      ev.preventDefault();
+    }
+  } catch { /* ignore */ }
 }
 
 export function initViewTransitions(win?: Window, doc?: Document): boolean {
@@ -189,6 +208,7 @@ export function initViewTransitions(win?: Window, doc?: Document): boolean {
   w.addEventListener('pagereveal', (ev) => handlePageReveal(ev as unknown as VTEventLike, w, d));
   w.addEventListener('pagehide', () => handlePageHide(d));
   w.addEventListener('reveal', () => clearViewTransitionNames(d));
+  w.addEventListener('unhandledrejection', onUnhandledRejection);
   w.__ndT8ViewTransitionWired = true;
   return true;
 }
