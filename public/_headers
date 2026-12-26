@@ -4,7 +4,6 @@
 # 且线上实测缺失 /assets/* 资源返回真实 404 + Cache-Control: no-store + cf-cache-status: BYPASS（不会 200 回落 HTML，
 # 不会重演 2026-09 B-008 脏 HTML 缓存投毒）。
 # 保留 "! Cache-Control" 清除同名头再写值，防止多条匹配规则逗号拼接多个 max-age。
-# must-revalidate：客户端拿到过期响应时必须先回源验证，比 no-cache 多一层 CDN 缓存
 # CSP 修复说明：connect-src 已包含 https://mathduel.games 与 wss://mathduel.games，
 #   但 production CSP 没放行 static.cloudflareinsights.com（CSP 拦掉 RUM 数据，见 B-003）
 # 2026-09-26 老师端：追加 challenges.cloudflare.com（Turnstile 人机验证）。
@@ -31,20 +30,16 @@
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
-# HTML 强制不缓存（2026-10-03 调整 · 修复"用户浏览器 cache 滞留看到旧版"）
-# 之前 max-age=300 + stale-while-revalidate=86400 实际被 zone TTL 7200 抬底（STATE 顶部 P1），
-# 导致用户浏览器拿到的是 2 小时前 HTML，看不到修复（如沉浸态/Namespace 修正/Notes 按钮）。
-# 改 no-cache + no-store + must-revalidate + Pragma + Expires 5 件套，浏览器无视 max-age。
-# 代价：HTML 不走 CDN cache，每次都回源。对 numeriduel.com 这种轻量站影响 <50ms RTT。
-# stale-while-revalidate 保留：5 分钟内浏览器发回源时，源 304 后立即复用。
+# HTML 短缓存 60s + 5 分钟 SWR（2026-12-26 B12）：
+# 取代旧 no-cache/no-store/must-revalidate/Pragma/Expires 五件套，60s 内直接命中，
+# 过期后先返回旧副本并后台回源刷新，消除每次打开页面强制回源等待；60s 窗口足够短，发版延迟可控。
+# 先 "! Cache-Control" 清除同名头再写值，防止多条匹配规则逗号拼接多个 max-age。
 /
-  Cache-Control: no-cache, no-store, must-revalidate
-  Pragma: no-cache
-  Expires: 0
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 /*.html
-  Cache-Control: no-cache, no-store, must-revalidate
-  Pragma: no-cache
-  Expires: 0
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 # i18n dict 短缓存（2026-10-03 接入 · 修复"修复 i18n 后玩家看不到新版"）
 # 默认 CF Pages 对无规则静态文件 = max-age=7200 (2h)，玩家改 dict 修复要等 2 小时
@@ -70,3 +65,66 @@
 # 替代 CF Pages 默认 7200s。
 /shared/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# B12 无扩展名 MPA HTML 路由精确规则（切勿改成 /*，避免误伤 /robots.txt、/sitemap.xml、/i18n/* 等非 HTML 文件）
+/daily
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/daily/
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/me
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/me/
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/shop
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/shop/
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/worksheets
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/worksheets/
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/games/*
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+# /games/* 下唯一的非 HTML 静态文件覆盖（必须放在 /games/* 之后）
+/games/24-game/qrcode.min.js
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+/about
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/about/
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/contact
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/contact/
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/join
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/join/
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/privacy
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/privacy/
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/terms
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/terms/
+  ! Cache-Control
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
