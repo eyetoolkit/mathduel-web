@@ -131,6 +131,6 @@ test('T6 i18n：6 语新增 mg.arena_* 词条齐全、真翻无漏翻、静态 t
   for (const h of gameHtmls) {
     const html = read(h);
     assert.ok(html.includes('<meta name="theme-color" content="#F4F5F9"'), `${h} 静态 theme-color 被改`);
-    assert.ok(html.includes('dictVersion:71'), `${h} dictVersion 未 bump 到 71`);
+    assert.ok(html.includes('dictVersion:72'), `${h} dictVersion 未 bump 到 71`);
   }
 });
