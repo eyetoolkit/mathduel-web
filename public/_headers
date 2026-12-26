@@ -1,10 +1,9 @@
 # mathduel.games — 响应头
-# Cache-Control: max-age=14400 (4h) 而非 31536000 (1y)，原因：
-# 1. 历史上缺 404.html 时，CF 把缺失资源回落到站点根 (200 + HTML)，
-#    而 /fonts/* /assets/* 这条 immutable 1y 规则把"脏 HTML"固化了 1 年
-#    （缓存投毒 B-008）；缩短到 4h 让边缘误缓存能自动过期
-# 2. 实际生产中，所有静态资源文件名都带 hash，构建切换瞬间新文件名 ≠ 老文件名，
-#    immutable 价值不大；4h revalidate 足够压住常规流量尖峰
+# 缓存策略更新（2026-12-26 B11A）：
+# /assets/* 恢复 immutable 1y——已核实 dist/assets 全部为 Vite 带内容 hash 的扁平产物（无子目录、无非 hash 文件），
+# 且线上实测缺失 /assets/* 资源返回真实 404 + Cache-Control: no-store + cf-cache-status: BYPASS（不会 200 回落 HTML，
+# 不会重演 2026-09 B-008 脏 HTML 缓存投毒）。
+# 保留 "! Cache-Control" 清除同名头再写值，防止多条匹配规则逗号拼接多个 max-age。
 # must-revalidate：客户端拿到过期响应时必须先回源验证，比 no-cache 多一层 CDN 缓存
 # CSP 修复说明：connect-src 已包含 https://mathduel.games 与 wss://mathduel.games，
 #   但 production CSP 没放行 static.cloudflareinsights.com（CSP 拦掉 RUM 数据，见 B-003）
@@ -57,7 +56,8 @@
   Cache-Control: public, max-age=14400, must-revalidate
 
 /assets/*
-  Cache-Control: public, max-age=14400, must-revalidate
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 
 # service worker 永不缓存（浏览器拿到旧 SW 会锁死更新，必须每次回源）
 /sw.js
