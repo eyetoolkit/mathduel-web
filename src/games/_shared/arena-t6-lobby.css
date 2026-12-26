@@ -1,0 +1,253 @@
+/* arena-t6-lobby.css · NumeriDuel 大厅 Featured 海报化（仅 html[data-arena="lobby"] 生效） */
+
+.arena-lobby-play,
+.arena-featured-card {
+  display: none;
+}
+
+html[data-arena="lobby"] .g-hero {
+  position: relative;
+  background: radial-gradient(120% 150% at 88% 20%, rgba(108, 124, 255, 0.34) 0%, rgba(29, 36, 82, 0) 58%),
+    linear-gradient(135deg, #171D42 0%, #11162D 62%, #1B1840 100%) !important;
+  border: 1px solid rgba(130, 144, 255, 0.24);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(16, 20, 52, 0.2);
+  padding: 26px 24px !important;
+  margin-bottom: 22px;
+}
+
+html[data-arena="lobby"] .g-hero .wrap {
+  position: relative;
+  max-width: 1120px;
+  text-align: left;
+}
+
+html[data-arena="lobby"] .g-hero .wrap > h1 {
+  color: #F6F8FF !important;
+  font-size: clamp(1.65rem, 4.6vw, 2.6rem) !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.025em !important;
+  margin: 10px 0 12px !important;
+}
+
+html[data-arena="lobby"] .g-hero .wrap > h1 em {
+  color: #A8B4FF !important;
+  font-style: normal;
+}
+
+html[data-arena="lobby"] .g-hero .wrap > p.sub {
+  color: rgba(226, 232, 255, 0.76) !important;
+  max-width: 60ch;
+  font-size: 0.96rem !important;
+  line-height: 1.6 !important;
+  margin: 0 0 14px !important;
+}
+
+html[data-arena="lobby"] .g-hero .gcover {
+  display: block;
+  width: 68px;
+  height: 68px;
+  margin: 0;
+  filter: drop-shadow(0 14px 24px rgba(5, 8, 26, 0.42));
+}
+
+html[data-arena="lobby"] .g-hero .gcover svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+html[data-arena="lobby"] .g-hero #heroGrid {
+  display: none !important;
+}
+
+html[data-arena="lobby"] .g-hero .chips {
+  margin-top: 4px;
+  margin-bottom: 0;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+html[data-arena="lobby"] .g-hero .chip {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: rgba(236, 240, 255, 0.88) !important;
+}
+
+html[data-arena="lobby"] .arena-lobby-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 26px;
+  margin: 4px 0 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7283FF 0%, #4F5DF0 100%);
+  color: #FFFFFF !important;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: 0 10px 26px rgba(79, 93, 240, 0.36);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+html[data-arena="lobby"] .arena-lobby-play:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(79, 93, 240, 0.46);
+}
+html[data-arena="lobby"] .arena-lobby-play:focus-visible {
+  outline: 3px solid #A8B4FF;
+  outline-offset: 3px;
+}
+html[data-arena="lobby"] .arena-lobby-play .arena-ico {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 960px) {
+  html[data-arena="lobby"] .g-hero {
+    padding: 38px 42px !important;
+  }
+  html[data-arena="lobby"] .g-hero .wrap > h1,
+  html[data-arena="lobby"] .g-hero .wrap > p.sub {
+    max-width: 68%;
+  }
+  html[data-arena="lobby"] .g-hero .gcover {
+    position: absolute;
+    right: 38px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 196px;
+    height: 196px;
+  }
+}
+
+/* ── 首页 Featured 主视觉卡（插在 .wall-grid 前，不动 5 张 .gcard） ── */
+html[data-arena="lobby"] .arena-featured-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  margin: 0 0 18px;
+  padding: 18px 18px;
+  border-radius: 24px;
+  background: radial-gradient(130% 140% at 92% 10%, rgba(114, 131, 255, 0.38) 0%, rgba(29, 36, 82, 0) 56%),
+    linear-gradient(130deg, #1C2350 0%, #121833 58%, #221A46 100%);
+  border: 1px solid rgba(130, 144, 255, 0.28);
+  box-shadow: 0 16px 36px rgba(18, 23, 58, 0.2);
+  color: #F6F8FF;
+  text-decoration: none !important;
+  overflow: hidden;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+html[data-arena="lobby"] .arena-featured-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(160, 172, 255, 0.52);
+  box-shadow: 0 22px 48px rgba(18, 23, 58, 0.3);
+}
+html[data-arena="lobby"] .arena-featured-card:focus-visible {
+  outline: 3px solid #6C7CFF;
+  outline-offset: 3px;
+}
+
+.arena-featured-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.arena-featured-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(114, 131, 255, 0.2);
+  border: 1px solid rgba(168, 180, 255, 0.3);
+  color: #C9D2FF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.arena-featured-title {
+  font-size: clamp(1.45rem, 5vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+.arena-featured-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.arena-featured-tags span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(226, 232, 255, 0.8);
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.arena-featured-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #1D2452;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.arena-featured-cta .arena-ico {
+  width: 16px;
+  height: 16px;
+}
+.arena-featured-art {
+  display: block;
+  width: 100%;
+}
+.arena-featured-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 12px 24px rgba(4, 6, 22, 0.45));
+}
+
+@media (min-width: 900px) {
+  html[data-arena="lobby"] .arena-featured-card {
+    grid-template-columns: minmax(0, 1fr) 168px;
+    padding: 28px 32px;
+    gap: 24px;
+  }
+}
+
+/* 首页 5 张海报卡质感微调（DOM 结构一字不动） */
+html[data-arena="lobby"] .wall-grid .gcard {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+@media (hover: hover) {
+  html[data-arena="lobby"] .wall-grid .gcard:hover {
+    transform: translateY(-4px);
+  }
+}
+
+html[data-motion="reduced"] .arena-lobby-play,
+html[data-motion="reduced"] .arena-featured-card,
+html[data-motion="reduced"] .wall-grid .gcard {
+  transition: none !important;
+  transform: none !important;
+}

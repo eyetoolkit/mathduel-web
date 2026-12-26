@@ -10,6 +10,7 @@
  */
 import { initTheme } from '../theme';
 import { registerSW } from '../pwa';
+import { initArenaLobby } from '../games/_shared/arena-t6-lobby';
 
 let wired = false;
 
@@ -43,4 +44,6 @@ export function wireLobbyChrome(): void {
   // 收窄按钮两个名字都认：lobby 壳用 #collapse，首页壳用 #sbCollapse
   const collapse = document.getElementById('collapse') ?? document.getElementById('sbCollapse');
   collapse?.addEventListener('click', () => document.body.classList.toggle('rail'));
+
+  initArenaLobby();
 }

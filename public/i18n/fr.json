@@ -1178,7 +1178,13 @@
     "mp_sudoku_board_done": "✅ Grille {round}/{max} résolue en {time}{wrong} — chargement de la suivante…",
     "mp_sudoku_board_wrong": " · {n} erreurs",
     "mp_sudoku_board_timeout": "⏱ Grille {round}/{max} : temps écoulé — chargement de la suivante…",
-    "mp_sudoku_all_done": "🎉 Toutes les grilles terminées — en attente du reste de la classe…"
+    "mp_sudoku_all_done": "🎉 Toutes les grilles terminées — en attente du reste de la classe…",
+    "arena_more": "Plus",
+    "arena_reduced_motion": "Réduire l'animation",
+    "arena_fullscreen": "Plein écran",
+    "arena_hint": "Indice",
+    "arena_answer": "Voir la solution",
+    "arena_featured": "À la une"
   },
   "tn": {
     "title": "NumeriDuel · Tableau de bord enseignant",

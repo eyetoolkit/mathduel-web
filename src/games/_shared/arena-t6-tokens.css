@@ -1,0 +1,19 @@
+/* arena-t6-tokens.css · NumeriDuel 沉浸舞台令牌（仅 --arena-*，不声明品牌色阶） */
+:root {
+  --arena-bg: #0B0D1A;
+  --arena-surface: #141828;
+  --arena-surface-2: #1B2036;
+  --arena-glass: rgba(20, 24, 40, 0.88);
+  --arena-border: rgba(255, 255, 255, 0.09);
+  --arena-border-strong: rgba(255, 255, 255, 0.17);
+  --arena-ink: #F5F7FF;
+  --arena-ink-muted: rgba(226, 232, 255, 0.68);
+  --arena-accent: #6C7CFF;
+  --arena-accent-soft: rgba(108, 124, 255, 0.18);
+  --arena-danger: #FF8585;
+  --arena-radius-lg: 24px;
+  --arena-radius-pill: 999px;
+  --arena-touch: 44px;
+  --arena-hud-h: 48px;
+  --arena-dur: 180ms;
+}

@@ -17,6 +17,7 @@ import '../../styles/game-shell.css';
 import '../24-game/styles.css';
 import '../24-game/arena.css';
 import './sudoku.css';
+import { initArenaMatchHud } from '../_shared/arena-match-hud';
 import { initI18n, mountHeader, toast } from '@tri-sites/design-system';
 import {
   candidates,
@@ -914,3 +915,4 @@ renderSide();
 
 /* 昼夜主题：应用已保存/系统偏好 + 绑定侧栏 .sb-theme（壳层翻转，对局区保持深色） */
 initTheme();
+initArenaMatchHud({ game: 's9', leaveCardId: 's9-leavecard', soundBtnId: 's9-sound', titleKey: 'math_home.g_s9', lobbyUrl: '/games/sudoku/lobby/' });

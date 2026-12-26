@@ -1178,7 +1178,13 @@
     "mp_sudoku_board_done": "✅ 盤面 {round}/{max} を {time} でクリア{wrong} — 次の盤面を読み込み中…",
     "mp_sudoku_board_wrong": " · {n} ミス",
     "mp_sudoku_board_timeout": "⏱ 盤面 {round}/{max} は時間切れ — 次の盤面を読み込み中…",
-    "mp_sudoku_all_done": "🎉 全盤面完了 — ほかのクラスメイトを待っています…"
+    "mp_sudoku_all_done": "🎉 全盤面完了 — ほかのクラスメイトを待っています…",
+    "arena_more": "その他",
+    "arena_reduced_motion": "アニメーションを減らす",
+    "arena_fullscreen": "全画面",
+    "arena_hint": "ヒント",
+    "arena_answer": "答えを見る",
+    "arena_featured": "注目のピック"
   },
   "tn": {
     "title": "NumeriDuel · 教師ダッシュボード",

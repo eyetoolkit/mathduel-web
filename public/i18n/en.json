@@ -1178,7 +1178,13 @@
     "mp_sudoku_board_done": "✅ Board {round}/{max} solved in {time}{wrong} — loading your next board…",
     "mp_sudoku_board_wrong": " · {n} wrong",
     "mp_sudoku_board_timeout": "⏱ Board {round}/{max} time up — loading your next board…",
-    "mp_sudoku_all_done": "🎉 All boards finished — waiting for the rest of the class…"
+    "mp_sudoku_all_done": "🎉 All boards finished — waiting for the rest of the class…",
+    "arena_more": "More",
+    "arena_reduced_motion": "Reduce motion",
+    "arena_fullscreen": "Full screen",
+    "arena_hint": "Hint",
+    "arena_answer": "Show answer",
+    "arena_featured": "Featured"
   },
   "tn": {
     "title": "NumeriDuel · Teacher dashboard",

@@ -1178,7 +1178,13 @@
     "mp_sudoku_board_done": "✅ Tablero {round}/{max} resuelto en {time}{wrong} — cargando el siguiente…",
     "mp_sudoku_board_wrong": " · {n} errores",
     "mp_sudoku_board_timeout": "⏱ Tablero {round}/{max}: tiempo agotado — cargando el siguiente…",
-    "mp_sudoku_all_done": "🎉 Todos los tableros terminados — esperando al resto de la clase…"
+    "mp_sudoku_all_done": "🎉 Todos los tableros terminados — esperando al resto de la clase…",
+    "arena_more": "Más",
+    "arena_reduced_motion": "Reducir animación",
+    "arena_fullscreen": "Pantalla completa",
+    "arena_hint": "Pista",
+    "arena_answer": "Ver solución",
+    "arena_featured": "Destacado"
   },
   "tn": {
     "title": "NumeriDuel · Panel del docente",

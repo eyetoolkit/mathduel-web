@@ -1133,7 +1133,13 @@
     "mp_sudoku_board_done": "✅ Gitter {round}/{max} in {time} gelöst{wrong} — nächstes Gitter wird geladen…",
     "mp_sudoku_board_wrong": " · {n} falsch",
     "mp_sudoku_board_timeout": "⏱ Gitter {round}/{max}: Zeit abgelaufen — nächstes Gitter wird geladen…",
-    "mp_sudoku_all_done": "🎉 Alle Gitter fertig — warte auf den Rest der Klasse…"
+    "mp_sudoku_all_done": "🎉 Alle Gitter fertig — warte auf den Rest der Klasse…",
+    "arena_more": "Mehr",
+    "arena_reduced_motion": "Animationen reduzieren",
+    "arena_fullscreen": "Vollbild",
+    "arena_hint": "Hinweis",
+    "arena_answer": "Lösung zeigen",
+    "arena_featured": "Empfohlen"
   },
   "tn": {
     "title": "NumeriDuel · Lehrer-Dashboard",
