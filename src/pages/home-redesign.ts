@@ -451,6 +451,19 @@ export function renderHomeV2(): void {
       <!-- 游戏墙：6 张深靛卡 -->
       <section class="wall" aria-label="All games" data-i18n-aria-label="math_home.group_all_games_plain">
         <div class="wrap">
+<a class="arena-featured-card" href="/games/24-game/?mode=daily">
+              <span class="arena-featured-main">
+                <span class="arena-featured-eyebrow"><span data-i18n="mg.arena_featured">Featured</span></span>
+                <span class="arena-featured-title" data-i18n="nav.game_24">24 Game</span>
+                <span class="arena-featured-tags">
+                  <span data-i18n="math_home.tag_solo">Solo</span>
+                  <span data-i18n="math_home.tag_daily">Daily</span>
+                  <span data-i18n="math_home.tag_1v1">1v1</span>
+                </span>
+                <span class="arena-featured-cta"><span data-i18n="math_home.cta_daily">Start today's challenge</span><svg class="arena-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+              <span class="arena-featured-art" aria-hidden="true"><svg><use href="#cv-24"/></svg></span>
+            </a>
           <div class="wall-grid">${HOME_CARDS.map(cardHtml).join('')}</div>
         </div>
       </section>

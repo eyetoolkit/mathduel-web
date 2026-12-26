@@ -13,6 +13,7 @@ import '../24-game/styles.css';
 import { markDailyDone, markGamePlayed } from '../cross-game';
 import './arena.css';
 import './social.css';
+import { initArenaMatchHud } from '../_shared/arena-match-hud';
 import { initI18n, mountHeader, toast } from '@tri-sites/design-system';
 import {
   countSolutions,
@@ -2298,3 +2299,4 @@ onI18nChange(() => {
 
 /* 昼夜主题：应用已保存/系统偏好 + 绑定侧栏 .sb-theme（壳层翻转，对局区保持深色） */
 initTheme();
+initArenaMatchHud({ game: 'g24', leaveCardId: 'g24-leavecard', soundBtnId: 'g24-sound', titleKey: 'nav.game_24', lobbyUrl: '/games/24-game/lobby/' });

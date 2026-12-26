@@ -1178,7 +1178,13 @@
     "mp_sudoku_board_done": "✅ 第 {round}/{max} 盘已完成，用时 {time}{wrong} — 正在载入下一盘…",
     "mp_sudoku_board_wrong": " · 错 {n} 格",
     "mp_sudoku_board_timeout": "⏱ 第 {round}/{max} 盘超时 — 正在载入下一盘…",
-    "mp_sudoku_all_done": "🎉 全部盘面完成 — 等待其他同学…"
+    "mp_sudoku_all_done": "🎉 全部盘面完成 — 等待其他同学…",
+    "arena_more": "更多",
+    "arena_reduced_motion": "减少动态",
+    "arena_fullscreen": "全屏",
+    "arena_hint": "提示",
+    "arena_answer": "查看答案",
+    "arena_featured": "精选推荐"
   },
   "tn": {
     "title": "NumeriDuel · 教师端",

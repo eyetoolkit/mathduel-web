@@ -1,0 +1,518 @@
+/* arena-t6.css · NumeriDuel 5 款数学沉浸舞台、外挂 HUD 与设置 Sheet
+   作用域严格限定 html[data-arena="match"]（且 body.in-match），?arena=0 完全还原基线。 */
+
+.arena-hud,
+.arena-sheet {
+  display: none;
+}
+
+html[data-arena="match"] body.in-match {
+  background-color: var(--arena-bg) !important;
+  margin: 0 !important;
+}
+
+html[data-arena="match"] body.in-match .pg-sidebar,
+html[data-arena="match"] body.in-match .pg-topbar,
+html[data-arena="match"] body.in-match .pg-footer,
+html[data-arena="match"] body.in-match .pg-overlay,
+html[data-arena="match"] body.in-match .side,
+html[data-arena="match"] body.in-match .g24-bar,
+html[data-arena="match"] body.in-match .table-head,
+html[data-arena="match"] body.in-match .ep-top,
+html[data-arena="match"] body.in-match .sound-btn {
+  display: none !important;
+}
+
+/* 数独 solo 的纯文案模式横幅由 HUD 副标题承载，物理隐藏腾高度（daily/timed 计时横幅保留） */
+html[data-arena="match"]:is([data-arena-game="s9"], [data-arena-game="s6"], [data-arena-game="s4"]) body.in-match[data-nd-mode="solo"] #modeBanner {
+  display: none !important;
+}
+
+html[data-arena="match"] body.in-match .pg-main {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  background-color: var(--arena-bg) !important;
+  background-image: radial-gradient(110% 60% at 50% 0%, rgba(108, 124, 255, 0.14) 0%, rgba(11, 13, 26, 0) 64%);
+  background-repeat: no-repeat;
+}
+
+/* 覆盖桌面两列 320px 轨道，强制单列 flex 让棋盘吃满剩余高度 */
+html[data-arena="match"] body.in-match .pg-main > main,
+html[data-arena="match"] body.in-match .pg-main > main:is(.s9-play, .s6-play, .s4-play) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 2px 8px 0 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-arena="match"] body.in-match .pg-main > main > section.board {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 720px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 2px 4px 4px !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 键盘在 flex 列 + auto margin 下会塌缩成内容宽，显式钉 width:100% 交由原生 max-width 限幅 */
+html[data-arena="match"] body.in-match :is(.s9-pad, .s6-pad, .s4-pad) {
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  flex: 0 0 auto;
+}
+html[data-arena="match"] body.in-match :is(.s9-padtools, .s6-padtools, .s4-padtools) {
+  width: 100%;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+html[data-arena="match"] body.in-match main.ep-arena {
+  max-width: 760px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* 保留的横幅与结果行紧凑化 + 深底可读性 */
+html[data-arena="match"] body.in-match .md-demo-ribbon {
+  display: none !important;
+}
+html[data-arena="match"] body.in-match #modeBanner {
+  flex: 0 0 auto;
+  margin-bottom: 4px;
+  color: var(--arena-ink) !important;
+}
+html[data-arena="match"] body.in-match #modeBanner :is(.b-title, strong, b) {
+  color: var(--arena-ink) !important;
+}
+html[data-arena="match"] body.in-match #modeBanner :is(.b-sub, small, p, span, div):not(.db-timer):not(.db-clock) {
+  color: rgba(226, 232, 255, 0.78);
+}
+html[data-arena="match"] body.in-match #modeBanner .banner {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html[data-arena="match"] body.in-match #modeBanner:empty {
+  display: none !important;
+}
+html[data-arena="match"] body.in-match .result {
+  flex: 0 0 auto;
+  width: 100%;
+  text-align: center;
+  color: rgba(226, 232, 255, 0.68) !important;
+}
+
+/* 24 点牌桌深色组件质感（牌面保留真实白卡，运算符/操作键改深玻璃） */
+html[data-arena="match"][data-arena-game="g24"] body.in-match .formula {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--arena-ink) !important;
+  border-radius: 16px;
+  box-shadow: none !important;
+}
+html[data-arena="match"][data-arena-game="g24"] body.in-match .pad .op-btn {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: var(--arena-ink) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+  border-radius: 14px;
+}
+html[data-arena="match"][data-arena-game="g24"] body.in-match .actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px !important;
+  width: 100%;
+  margin-bottom: 6px;
+}
+html[data-arena="match"][data-arena-game="g24"] body.in-match .actions .btn:not(.sound-btn) {
+  width: 100%;
+  flex: none !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: var(--arena-ink) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+  border-radius: 14px;
+}
+html[data-arena="match"][data-arena-game="g24"] body.in-match .actions .btn[hidden],
+html[data-arena="match"][data-arena-game="g24"] body.in-match .actions .btn.hidden {
+  display: none !important;
+}
+
+/* 金字塔工具条与说明文字深色可读（不增加原高度预算） */
+html[data-arena="match"][data-arena-game="ep"] body.in-match .ep-tools button {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: var(--arena-ink) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+html[data-arena="match"][data-arena-game="ep"] body.in-match .ep-anchor-hint {
+  color: rgba(226, 232, 255, 0.62) !important;
+}
+
+/* ── 流内 HUD：全部 .arena-* 类名，避开几何探针与原生按钮类 ── */
+html[data-arena="match"] body.in-match .arena-hud:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  width: calc(100% - 8px);
+  max-width: 620px;
+  min-width: 0;
+  height: var(--arena-hud-h);
+  min-height: var(--arena-hud-h);
+  margin: 2px auto 4px;
+  padding: 2px 6px;
+  box-sizing: border-box;
+  border-radius: var(--arena-radius-pill);
+  background: var(--arena-glass);
+  border: 1px solid var(--arena-border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+  color: var(--arena-ink);
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.arena-hud-btn {
+  appearance: none;
+  width: var(--arena-touch);
+  height: var(--arena-touch);
+  min-width: var(--arena-touch);
+  min-height: var(--arena-touch);
+  flex: 0 0 var(--arena-touch);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--arena-ink);
+  cursor: pointer;
+  transition: background var(--arena-dur) ease, transform var(--arena-dur) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.arena-hud-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.arena-hud-btn:active {
+  transform: scale(0.94);
+}
+.arena-hud-btn:focus-visible {
+  outline: 2px solid var(--arena-accent);
+  outline-offset: 1px;
+}
+.arena-hud-btn[aria-pressed="true"] {
+  color: #B9C2FF;
+}
+
+.arena-hud-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 0 4px;
+  line-height: 1.2;
+  text-align: center;
+  overflow: hidden;
+}
+.arena-hud-title {
+  display: block;
+  max-width: 100%;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--arena-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.arena-hud-sub {
+  display: block;
+  max-width: 100%;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--arena-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arena-ico {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex: 0 0 auto;
+}
+
+/* ── 设置 Sheet（底部抽屉，桌面居中弹层，纯 scrim 无 backdrop-filter） ── */
+html[data-arena="match"] .arena-sheet:not([hidden]) {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  padding: 0;
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+.arena-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: rgba(4, 6, 15, 0.66);
+  cursor: pointer;
+}
+.arena-sheet-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  border-radius: 24px 24px 0 0;
+  border: 1px solid var(--arena-border-strong);
+  border-bottom: 0;
+  background: #151A2E;
+  color: var(--arena-ink);
+  padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.48);
+}
+.arena-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  min-height: 44px;
+}
+.arena-sheet-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--arena-ink);
+}
+.arena-sheet-close {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--arena-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--arena-ink);
+  cursor: pointer;
+  flex: 0 0 44px;
+}
+.arena-sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.arena-sheet-row {
+  appearance: none;
+  width: 100%;
+  min-height: 52px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--arena-border);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--arena-ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.arena-sheet-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.arena-sheet-row:focus-visible,
+.arena-sheet-close:focus-visible,
+.arena-sheet-backdrop:focus-visible {
+  outline: 2px solid var(--arena-accent);
+  outline-offset: 2px;
+}
+.arena-sheet-row[hidden] {
+  display: none !important;
+}
+.arena-sheet-row-icon {
+  flex: 0 0 24px;
+  width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--arena-ink-muted);
+}
+.arena-sheet-row-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.arena-sheet-pill {
+  position: relative;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 26px;
+  border-radius: var(--arena-radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  transition: background var(--arena-dur) ease;
+}
+.arena-sheet-pill::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #E9ECFF;
+  transition: transform var(--arena-dur) ease;
+}
+.arena-sheet-row[aria-checked="true"] .arena-sheet-pill {
+  background: var(--arena-accent);
+}
+.arena-sheet-row[aria-checked="true"] .arena-sheet-pill::after {
+  transform: translateX(16px);
+}
+.arena-sheet-row-danger {
+  border-color: rgba(255, 107, 107, 0.28);
+  background: rgba(255, 107, 107, 0.1);
+  color: var(--arena-danger);
+  margin-top: 4px;
+}
+.arena-sheet-row-danger .arena-sheet-row-icon {
+  color: var(--arena-danger);
+}
+
+@media (min-width: 768px) {
+  html[data-arena="match"] .arena-sheet:not([hidden]) {
+    align-items: center;
+    padding: 20px;
+  }
+  .arena-sheet-panel {
+    border-radius: 24px;
+    border-bottom: 1px solid var(--arena-border-strong);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ── 退出确认卡深色化，并让 hidden 属性与 .hidden 类双保险一致 ── */
+html[data-arena="match"] .leavecard {
+  background: rgba(4, 6, 15, 0.7);
+}
+html[data-arena="match"] .leavecard[hidden],
+html[data-arena="match"] .leavecard.hidden {
+  display: none !important;
+}
+html[data-arena="match"] .leavecard:not([hidden]):not(.hidden) {
+  display: flex !important;
+}
+html[data-arena="match"] .leavecard .leave-panel {
+  background: #161B2E;
+  color: var(--arena-ink);
+  border: 1px solid var(--arena-border-strong);
+  border-radius: 24px;
+  max-width: 380px;
+  padding: 20px 20px 18px;
+}
+html[data-arena="match"] .leavecard .leave-h b {
+  color: var(--arena-ink);
+  font-size: 1.08rem;
+}
+html[data-arena="match"] .leavecard .leave-h button {
+  color: var(--arena-ink-muted);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+html[data-arena="match"] .leavecard .leave-note {
+  color: var(--arena-ink-muted);
+}
+html[data-arena="match"] .leavecard .leave-acts {
+  gap: 10px;
+}
+html[data-arena="match"] .leavecard .leave-acts button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 10px;
+  border-radius: 14px;
+}
+html[data-arena="match"] .leavecard .leave-acts .is-primary {
+  background: var(--arena-accent);
+  color: #FFFFFF;
+}
+html[data-arena="match"] .leavecard .leave-acts .is-danger {
+  background: rgba(255, 107, 107, 0.14);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  color: var(--arena-danger);
+}
+
+/* ── 低动效：本地开关与系统 prefers-reduced-motion 双通道 ── */
+html[data-motion="reduced"] .arena-hud-btn,
+html[data-motion="reduced"] .arena-sheet-pill,
+html[data-motion="reduced"] .arena-sheet-pill::after {
+  transition: none !important;
+}
+html[data-motion="reduced"] .arena-hud-btn:active {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-hud-btn,
+  .arena-sheet-pill,
+  .arena-sheet-pill::after {
+    transition: none !important;
+  }
+}
+
+/* ── 横屏 <560px 高度回退：与 game-shell.css 安全阀同阈值，恢复 .pg-main 原生纵向滚动 ── */
+@media (max-width: 1119px) and (max-height: 559px) {
+  html[data-arena="match"] body.in-match .pg-main {
+    overflow-y: auto !important;
+  }
+  html[data-arena="match"] body.in-match .pg-main > main,
+  html[data-arena="match"] body.in-match .pg-main > main:is(.s9-play, .s6-play, .s4-play) {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+  }
+  html[data-arena="match"] body.in-match .pg-main > main > section.board {
+    flex: 0 0 auto;
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+  }
+}

@@ -17,6 +17,7 @@ import '../../styles/game-shell.css';
 import '../24-game/styles.css';
 import '../24-game/arena.css';
 import './eqpy.css';
+import { initArenaMatchHud } from '../_shared/arena-match-hud';
 
 import { initI18n, mountHeader, toast } from '@tri-sites/design-system';
 import { shanghaiDateKey } from '../sudoku/engine';
@@ -705,3 +706,4 @@ if (modeFromUrl === "battle" || modeFromUrl === "random" || (new URLSearchParams
 
 /* 昼夜主题：应用已保存/系统偏好 + 绑定侧栏 .sb-theme（壳层翻转，对局区保持深色） */
 initTheme();
+initArenaMatchHud({ game: 'ep', leaveCardId: 'ep-leavecard', soundBtnId: 'ep-sound', titleKey: 'math_home.g_pyr', lobbyUrl: '/games/equation-pyramid/lobby/' });
