@@ -47,7 +47,25 @@
 <link rel="stylesheet" href="/shared/consent.css?v=ph0-1">
 <link rel="stylesheet" href="/css/consent-pill.css?v=t8-1">
 <script src="/shared/analytics.js?v=ph0-1" defer></script>
-<link rel="stylesheet" href="/css/view-transition.css?v=t8-1">
+<style data-vt-opt-in>
+/* T8 跨页连续转场：仅挂在白名单入口 HTML；非白名单页无此 opt-in */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+
+</style>
 </head>
 <body class="home-v2 arena skin-paper">
 

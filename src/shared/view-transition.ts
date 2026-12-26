@@ -17,11 +17,12 @@ export const VT_NAMES = {
 const VT_MARK = 'data-vt-name';
 const LOCALE_PREFIX_RE = /^\/(?:en|zh|ja|es|fr|de)(?=\/)/;
 const LOCALE_HOME_RE = /^\/(?:en|zh|ja|es|fr|de)$/;
-const LOBBY_RE = /^\/games\/(?:sudoku|sudoku-6x6|sudoku-4x4|24-game|equation-pyramid)(?:\/lobby)?$/;
+const LOBBY_RE = /^\/games\/(?:sudoku|sudoku-6x6|sudoku-4x4|24-game|equation-pyramid)\/lobby$/;
 const BLOCKED_PARAMS = ['mode', 'room', 'join'];
 
 interface VTEventLike {
   viewTransition?: {
+    ready?: Promise<unknown>;
     finished?: Promise<unknown>;
     skipTransition?: () => void;
   } | null;
@@ -127,7 +128,12 @@ function safeSkip(vt: NonNullable<VTEventLike['viewTransition']>): void {
 
 function settleCleanup(vt: NonNullable<VTEventLike['viewTransition']>, doc: Document): void {
   const done = (): void => clearViewTransitionNames(doc);
-  try { if (vt.finished && typeof vt.finished.then === 'function') vt.finished.then(done, done); } catch { /* ignore */ }
+  const noop = (): void => {};
+  // Attach rejection handlers on both ready and finished before any branch/skipTransition.
+  try {
+    if (vt.ready && typeof vt.ready.then === 'function') vt.ready.then(noop, noop);
+    if (vt.finished && typeof vt.finished.then === 'function') vt.finished.then(done, done);
+  } catch { /* ignore */ }
 }
 
 function resolveDestUrl(ev: VTEventLike): string {
@@ -139,6 +145,7 @@ function resolveDestUrl(ev: VTEventLike): string {
 export function handlePageSwap(ev: VTEventLike, win: Window, doc: Document): void {
   const vt = ev ? ev.viewTransition : null;
   if (!vt) { clearViewTransitionNames(doc); return; }
+  settleCleanup(vt, doc);
   if (!isViewTransitionPath(win.location.pathname, win.location.search) || !isStableLobbyDom(doc)) {
     clearViewTransitionNames(doc);
     safeSkip(vt);
@@ -161,17 +168,16 @@ export function handlePageSwap(ev: VTEventLike, win: Window, doc: Document): voi
     return;
   }
   assignViewTransitionNames(doc, win);
-  settleCleanup(vt, doc);
 }
 
 export function handlePageReveal(ev: VTEventLike, win: Window, doc: Document): void {
   clearViewTransitionNames(doc);
   const vt = ev ? ev.viewTransition : null;
   if (!vt) return;
+  settleCleanup(vt, doc);
   if (!isViewTransitionPath(win.location.pathname, win.location.search) || !isStableLobbyDom(doc)) return;
   if (isReducedMotion(doc, win)) { safeSkip(vt); return; }
   assignViewTransitionNames(doc, win);
-  settleCleanup(vt, doc);
 }
 
 export function handlePageHide(doc: Document): void {
