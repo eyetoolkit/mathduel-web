@@ -184,6 +184,19 @@ export function handlePageHide(doc: Document): void {
   clearViewTransitionNames(doc);
 }
 
+function onUnhandledRejection(ev: PromiseRejectionEvent): void {
+  try {
+    const reason = ev.reason as { name?: string; message?: string } | null | undefined;
+    const name = reason && reason.name ? String(reason.name) : '';
+    const msg = reason && typeof reason.message === 'string' ? reason.message : String(reason || '');
+    // Cross-document VT aborts (destination opted out after pageswap, or page already revealed)
+    // reject a browser-internal promise not exposed as ready/finished. Suppress only that abort.
+    if (name === 'InvalidStateError' && msg.indexOf('Transition was aborted') !== -1) {
+      ev.preventDefault();
+    }
+  } catch { /* ignore */ }
+}
+
 export function initViewTransitions(win?: Window, doc?: Document): boolean {
   const w = (win || (typeof window !== 'undefined' ? window : null)) as WindowWithFlag | null;
   const d = doc || (typeof document !== 'undefined' ? document : null);
@@ -195,6 +208,7 @@ export function initViewTransitions(win?: Window, doc?: Document): boolean {
   w.addEventListener('pagereveal', (ev) => handlePageReveal(ev as unknown as VTEventLike, w, d));
   w.addEventListener('pagehide', () => handlePageHide(d));
   w.addEventListener('reveal', () => clearViewTransitionNames(d));
+  w.addEventListener('unhandledrejection', onUnhandledRejection);
   w.__ndT8ViewTransitionWired = true;
   return true;
 }

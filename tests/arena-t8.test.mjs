@@ -105,7 +105,8 @@ test('T8 N VT 命名唯一、pageswap 对局目的页 skip、bfcache/低动效�
   assert.equal(doc._els.main._props['view-transition-name'] || '', '');
 
   const src = read('src/shared/view-transition.ts');
-  assert.ok(!/\bpreventDefault\s*\(/.test(src));
+  assert.ok(!src.includes("addEventListener('click'") && !src.includes('addEventListener("click"'));
+  assert.ok(src.includes('Transition was aborted') && src.includes('unhandledrejection'));
   assert.ok(!/\.pushState\s*\(/.test(src));
 });
 
@@ -182,4 +183,21 @@ test('T8 N 铬层词典键无彩色 emoji 且 dictVersion=72 全站一致', () =
   const gate = read('scripts/check-inmatch-geometry.mjs');
   assert.ok(gate.includes('GATE_COOKIE_STATES') && gate.includes("localStorage.setItem('duel_consent','granted')"));
   assert.ok(gate.includes('cookieCovered=') && gate.includes('cookieRejectOpacity='));
+});
+
+
+test('T8 N unhandledrejection 精准兜底仅拦截跨页 VT 中止异常', () => {
+  const doc = fakeDoc();
+  const win = fakeWin('/games/sudoku/lobby/');
+  assert.equal(initViewTransitions(win, doc), true);
+  const fns = win._handlers.unhandledrejection || [];
+  assert.equal(fns.length, 1);
+  let prevented = 0;
+  fns[0]({ reason: { name: 'InvalidStateError', message: 'Transition was aborted because of invalid state. Page already revealed' }, preventDefault() { prevented++; } });
+  assert.equal(prevented, 1);
+  fns[0]({ reason: { name: 'InvalidStateError', message: 'Transition was aborted because of invalid state. ViewTransition opt-in disabled' }, preventDefault() { prevented++; } });
+  assert.equal(prevented, 2);
+  fns[0]({ reason: new Error('real app bug'), preventDefault() { prevented++; } });
+  fns[0]({ reason: { name: 'InvalidStateError', message: 'Some other state error' }, preventDefault() { prevented++; } });
+  assert.equal(prevented, 2);
 });
