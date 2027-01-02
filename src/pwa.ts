@@ -12,6 +12,15 @@ export function registerSW(): void {
     if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/sw.js').catch(() => { /* 静默 */ });
+      try {
+        if (!document.querySelector('script[data-bridge-migrate]')) {
+          const bs = document.createElement('script');
+          bs.src = '/js/bridge-migrate.js';
+          bs.defer = true;
+          bs.setAttribute('data-bridge-migrate', '1');
+          (document.head || document.documentElement).appendChild(bs);
+        }
+      } catch { /* 静默 */ }
     });
   } catch { /* 静默 */ }
 }
